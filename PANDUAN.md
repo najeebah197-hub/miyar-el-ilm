@@ -113,6 +113,8 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 
 **Di telefon paparannya minimalis.** Butang Peta, Bawa saya, Kawan dan Cara main menjadi ikon bulat di tepi skrin; maksudnya diterangkan dalam **Cara main**. Ruang menaip terbuka apabila ikon Kawan (buih dialog) diketik, dan tertutup apabila dunia permainan diketik. Dua mesej terkini kekal kelihatan seketika.
 
+**Cahaya dan bahan dunia 3D.** Air dan jalan berbatu memantulkan bangunan, lampu dan tingkap bersinar pada waktu senja dan malam, cahaya matahari kelihatan menembusi gerbang, dan rumput bergerak ditiup angin. Dalam mod Automatik, kesan ini dikurangkan sendiri jika peranti perlahan. Pilih **HD** untuk kesan penuh atau **Laju** untuk telefon lama (Tetapan > Kualiti gambar 3D).
+
 ## Jawapan yang disimpan dan mula semula
 
 - Jika halaman dimuat semula atau tertutup, pelajar kembali ke soalan yang sama dengan kepingan yang sudah disusun, cubaan yang sudah dibuat, dan kiraan yang sama. Tempatnya di kota juga disimpan.
