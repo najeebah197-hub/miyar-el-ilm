@@ -1,0 +1,217 @@
+# Panduan Memasang Mi'yar El 'Ilm
+
+Fail demo boleh dicuba terus tanpa pemasangan. Ikut panduan ini supaya jawapan **semua pelajar** masuk ke Google Sheets anda.
+
+## Bahagian A: Database (Google Apps Script)
+
+1. Buka https://script.google.com dan klik **New project**. Namakan "Mi'yar El 'Ilm".
+2. Padam kandungan `Code.gs`, tampal keseluruhan isi `Kode.gs`, kemudian simpan.
+3. Pilih fungsi **setupAppEnvironment**, klik **Run**, dan benarkan akses.
+4. Buka **Execution log**. **Catat KATA LALUAN GURU**; ia dipaparkan sekali sahaja. Pautan Google Sheets juga ada di situ.
+5. Klik **Deploy > New deployment > Web app**.
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+6. Salin URL yang berakhir dengan `/exec`.
+
+## Bahagian B: Permainan (GitHub Pages)
+
+1. Ekstrak `miyar-el-ilm.zip`. Dalam folder `miyar-el-ilm` anda akan nampak `index.html`, `css`, `js` dan `topik`.
+2. `js/config.js` dalam ZIP ini sudah berisi URL `/exec` anda. Ubah hanya jika anda membuat deployment baharu. Nama permainan juga boleh ditukar di sini (`NAMA` dan `NAMA_ARAB`). Simpan.
+3. Di GitHub, buat repository **Public** baharu, contohnya `miyar-el-ilm`. Jangan tandakan README.
+4. Buka terminal **di dalam folder yang mengandungi `index.html`**, kemudian jalankan satu demi satu:
+
+```bash
+git init
+```
+```bash
+git add .
+```
+```bash
+git commit -m "Upload pertama"
+```
+```bash
+git branch -M main
+```
+```bash
+git remote add origin https://github.com/USERNAME/miyar-el-ilm.git
+```
+```bash
+git push -u origin main
+```
+
+5. Di GitHub: **Settings > Pages > Deploy from a branch > main, / (root) > Save**.
+6. Selepas 1 hingga 2 minit, buka `https://USERNAME.github.io/miyar-el-ilm/`. Kongsi pautan ini dengan pelajar.
+
+## Bahagian C: Semak sebelum digunakan di kelas
+
+1. Main satu aras dengan nama ujian. Skrin akhir mesti menyebut "Jawapan anda sudah sampai kepada guru."
+2. Klik **Bilik guru** di atas halaman dan log masuk. Jawapan ujian mesti kelihatan.
+3. Tukar kata laluan dalam tab **Tetapan kelas**.
+
+## Menggunakan Bilik guru
+
+- **Kemajuan**: tajuk yang sedang dipelajari oleh setiap pelajar, peratus kefahaman bagi setiap tajuk, dan senarai pelajar yang mungkin memerlukan bantuan. Klik nama untuk melihat enam aras Bloom dan soalan yang masih mengelirukan.
+- **Kefahaman**: peratus setiap pelajar bagi enam aras Bloom, serta soalan yang paling mengelirukan.
+- **Jawapan**: setiap percubaan, termasuk pilihan yang salah. Semua jawapan sudah disemak secara automatik. Jika mahu, beri markah 0 hingga 3 dan ulasan; pelajar membacanya di "Ulasan" pada peranti yang sama.
+- **Topik**: tambah, sunting, sembunyikan atau padam. Untuk topik baharu, pilih satu daripada 15 permainan dan foldernya, klik **Isi dengan contoh**, ubah kandungannya, **Tonton buku pop-up**, **Cuba main**, kemudian **Simpan topik**.
+- **Tetapan kelas**: kunci tajuk, sasaran kefahaman, tajuk yang dibuka, dan kata laluan.
+
+## Jelajah kota 3D
+
+Pelajar memilih watak lelaki atau perempuan serta warna pakaian sebelum bermula. Watak boleh ditukar pada bila-bila masa di **Tetapan**.
+
+**Topik 1 ialah satu pengembaraan** melalui tiga tempat, mengikut bahagian nota:
+
+| Tempat | Bahagian nota | Lokasi soalan |
+|---|---|---|
+| أثينا (Yunani) | عند اليونان | المحكمة، رواق الحوار، مدرسة أرسطو |
+| بغداد (negeri Arab) | عند العرب | سوق الشعر، دار الترجمة |
+| أوروبا (Barat) | في الغرب | الجامعة، المرصد |
+
+Kapal hanya belayar selepas semua soalan di tempat itu dijawab. Selepas Topik 1 kukuh, kapal membawa pelajar ke kota ilmu. Di sana setiap rumah ialah satu tajuk, dan tajuk terakhir berada di dewan besar di hujung jalan. Soalan yang anda tambah pada Topik 1 muncul di مدرسة أرسطو.
+
+| Tindakan | Komputer | Telefon |
+|---|---|---|
+| Bergerak | WASD atau anak panah | Bulatan di kiri bawah |
+| Berlari, atau kuda berlari laju | R atau butang **Lari** (Shift sambil ditahan juga boleh) | Butang **Lari** di kanan bawah |
+| Menoleh | Seret tetikus | Seret skrin |
+| Berbual dengan guru | E | Butang di kanan bawah |
+| Naik atau turun kuda | F | Butang di kanan bawah |
+| Peta | M | Butang Peta |
+| Baca arahan semula | Butang **Cara main** | Butang **Cara main** |
+
+Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut peranti yang digunakan.
+
+- **Di mana soalannya?** Cari tanda **?** emas di atas kepala guru; bilangan soalan tertulis di bawahnya. Apabila pelajar sampai, butang **Jawab soalan** muncul. Tanda bertukar menjadi ✓ hijau apabila tempat itu selesai.
+- Butang **Bawa saya** membawa pelajar terus ke soalan seterusnya. Butang **Peta** menunjukkan semua tempat yang masih ada soalan.
+- Rumah yang masih berkunci tidak mempunyai tanda. Pintu rumah seterusnya terbuka apabila tajuk semasa kukuh.
+- Dekati الحمار di hadapan rumah الكليات الخمس untuk menguji sifatnya.
+- **Siang, Senja, Malam** menukar langit dan cahaya kota.
+- Kualiti gambar turun sendiri pada peranti yang perlahan. Pelajar juga boleh memilih **Paparan ringkas (tanpa 3D)**, iaitu jalan kota yang sama dalam bentuk gambar.
+- Topik yang anda tambah di Bilik guru mendapat rumahnya sendiri secara automatik.
+
+## Tajuk yang berkunci
+
+- Tajuk seterusnya terbuka apabila tajuk semasa **kukuh**: semua soalannya sudah dijawab **dan** kefahaman mencapai 80%.
+- Kiraan: tepat pada cubaan pertama 100%, selepas mencuba semula 50%, penerangan ditunjukkan 0%. Percubaan terkini digunakan.
+- Keenam-enam aras, termasuk Nilai dan Cipta, disemak secara automatik dan dikira dalam kefahaman.
+- Jika belum cukup, pelajar menekan **Kukuhkan semula** dan mengulang soalan yang mengelirukan sahaja. Sekali kukuh, tajuk kekal terbuka.
+- Dalam **Bilik guru > Tetapan kelas**, anda boleh mematikan kunci, menukar sasaran, atau membuka terus hingga tajuk yang sedang diajar di kelas. Tetapan ini untuk semua pelajar.
+- Pelajar melihat kedudukannya di halaman **Kemajuan**. Di situ juga ada pautan peribadi untuk menyambung pada telefon atau komputer lain.
+- Kunci ini membimbing susunan belajar. Ia berjalan dalam pelayar pelajar, jadi ia bukan kawalan peperiksaan.
+
+## Membina buku pop-up (motion graphic) sendiri
+
+Bilik guru > Topik > **Sunting**, kemudian lihat jadual **Buku pop-up**. Satu baris menjadi satu halaman.
+
+| Ruangan | Contoh |
+|---|---|
+| Latar | Kebun |
+| Gerakan | Sifat (terakhir) diuji: pertama menerima, kedua menolak |
+| Pelakon | `keldai=حمار, kuda=حصان, kad=ناهق` |
+| Soalan | Siapakah yang menerima ناهق? |
+| Kesimpulan | Hanya حمار. Inilah الفصل. |
+
+- Pelakon ditulis `gambar=label`. `kad` ialah kad bertulis. Senarai gambar dipaparkan di atas jadual.
+- Ada 24 gerakan sedia. Klik **Tonton buku pop-up** untuk melihatnya sebelum menyimpan.
+- Naskhah buku setiap tajuk berada dalam fail `gerak.js` di dalam folder tajuk itu.
+
+## Folder tajuk
+
+Folder `topik` mengikut nombor nota:
+
+| Folder | Permainan |
+|---|---|
+| `01-nasyah` | Jejak Sejarah |
+| `02-mabadi` | Neraca Nisbah |
+| `03-ilm-hadith` | Pintu Idrak |
+| `04-alfaz` | Gunting Lafaz |
+| `05-kulliyat` | الكليات الخمس (seret ke haiwan), السؤال بما وبأيّ |
+| `06-kull-kulliyyah` | Pikul Hukum |
+| `07-muarrifat` | المعرِّفات |
+| `08-qadaya` | Meja Hakim, Kereta Api Qadiyyah, Papan Suis |
+| `09-tanaqud` | Cermin Naqid |
+| `10-aks` | Meja Putar |
+| `11-qiyas` | القياس الاقتراني, Pintu Natijah |
+
+Setiap folder mengandungi `topik.js` (kandungan permainan), `gerak.js` (buku pop-up) dan lembaran cetak `soalan-ms.pdf`, `soalan-en.pdf`, `soalan-ar.pdf`. Jika anda mengubah soalan melalui Bilik guru, PDF tidak berubah bersamanya.
+
+## Soalan Bloom
+
+Setiap tajuk ada enam aras. Tiada soalan yang memerlukan pelajar menulis penerangan.
+
+| Aras | Cara menjawab |
+|---|---|
+| Ingat | Pilih istilah untuk mengisi tempat kosong |
+| Faham, Aplikasi, Analisis | Permainan tajuk itu, pilihan jawapan, padanan (seret kad ke kotak) atau susunan |
+| Nilai | Setuju atau tidak setuju, kemudian pilih sebab yang paling kuat |
+| Cipta | Pilih satu tema, kemudian bina contoh daripada kepingan. Ada kepingan yang tidak diperlukan |
+
+Pada pilihan jawapan, penerangan ditunjukkan selepas dua kesilapan supaya pelajar tidak meneka hingga habis. Jawapan yang salah mendapat petua.
+
+Untuk menulis soalan sendiri: **Bilik guru > Topik > Sunting**. Pilih jenisnya dan tulis satu baris bagi setiap pilihan:
+
+| Jenis | Cara menulis |
+|---|---|
+| Pilihan jawapan | Baris pertama ialah jawapan yang betul. Petua bagi jawapan salah ditulis selepas `>>` |
+| Padanan | `الجنس >> حيوان // جسم` (kotak, kemudian kad-kadnya) |
+| Susunan | Satu baris satu kad, mengikut turutan yang betul |
+| Cipta | `الفصل >> ناطق` (tempat, kemudian kepingannya) |
+
+## Bintang dan lencana
+
+- Tepat pada cubaan pertama mendapat 3 bintang, selepas mencuba semula 2, dan 1 jika penerangan ditunjukkan.
+- Ada enam lencana, contohnya Fikiran tajam (5 tepat berturut-turut) dan Pengembara (menamatkan Topik 1). Semuanya dikumpulkan dalam **Album ganjaran** di halaman Kemajuan.
+- Bintang ialah ganjaran sahaja. Kunci tajuk tetap mengikut peratus kefahaman.
+
+`skema-jawapan-guru.pdf` ialah skema untuk guru. Jangan masukkan ke dalam repository. Contoh jawapan juga berada dalam fail `topik.js`, jadi pelajar yang mahir boleh membacanya di GitHub. Jangan gunakan soalan ini sebagai peperiksaan bermarkah.
+
+## Ulang kaji di rumah
+
+- Halaman **Ulang kaji** mempunyai kad bagi setiap tajuk. Kad yang diingat muncul semula selepas 1, 3, 7, 14 dan 30 hari.
+- Soalan yang tersalah semasa bermain dikumpulkan untuk dicuba semula.
+- Selepas laman dibuka sekali dengan Internet, permainan boleh dibuka tanpa Internet. Jawapan dihantar apabila sambungan kembali. PDF perlu dimuat turun dahulu.
+- Di telefon, pilih **Add to Home Screen** untuk membukanya seperti aplikasi.
+- Rekod ulang kaji disimpan pada peranti pelajar, bukan dalam Google Sheets.
+
+## Jika versi lama sudah dipasang
+
+**`Kode.gs` berubah sejak versi buku pop-up.** Jika versi itu sudah anda pasang, langkau perenggan ini. Tampal versi baharu, simpan, kemudian **Deploy > Manage deployments > Edit > New version > Deploy**. URL dan data lama kekal. Tidak perlu menjalankan setup semula.
+
+Kemudian gantikan fail permainan dan jalankan:
+
+```bash
+git add .
+```
+```bash
+git commit -m "Aksi berlari, arahan telefon dan ikon ringkas"
+```
+```bash
+git push
+```
+
+Jawapan yang sudah dihantar pada versi lama dikira dalam kemajuan.
+
+## Permainan seret (الكليات الخمس)
+
+- Umpan diambil secara automatik daripada sifat benda lain dalam topik yang sama (الفصل dan الخاصة). Lebih banyak benda anda isi, lebih banyak gabungan pelik yang mungkin.
+- Lekatan yang salah pada langkah 1 dikira sebagai cubaan. Ujian saksi pada langkah 3 ialah eksperimen: ia direkodkan tetapi tidak menolak markah.
+- Bunyi khas tersedia untuk ناهق, صاهل, مفترس, ضاحك, ناطق, متنفس dan ماشٍ. Sifat lain menerima bunyi umum.
+
+## Bahasa, mod dan fon
+
+- **Mod** Siang, Senja dan Malam ada di bahagian atas setiap halaman.
+- **Tetapan**: bahasa (Melayu, Inggeris, Arab), lima fon Arab, tiga fon Rumi, saiz tulisan dan bunyi. Pilihan disimpan pada peranti pelajar masing-masing.
+- Topik yang anda tambah sendiri kekal dalam bahasa yang anda taip. Bilik guru kekal dalam bahasa Melayu.
+
+## Jika ada masalah
+
+| Masalah | Penyelesaian |
+|---|---|
+| Masih tertulis "Mod demo" | `js/config.js` belum diisi atau belum di-push. Tekan Ctrl+Shift+R selepas push. |
+| Lupa kata laluan | Dalam Apps Script, jalankan `resetKataLaluan` dan lihat Execution log. |
+| "Database belum disediakan" | Jalankan `setupAppEnvironment`. |
+| Halaman 404 | `index.html` mesti berada di root repository, bukan di dalam folder lain. |
+| Mengubah `Kode.gs` | Deploy > Manage deployments > Edit > New version. URL kekal sama. |
+
+Google Sheets itu mengandungi nama dan jawapan pelajar. Jangan kongsikannya secara terbuka.
