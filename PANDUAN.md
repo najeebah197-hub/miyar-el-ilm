@@ -247,3 +247,12 @@ Jawapan yang sudah dihantar pada versi lama dikira dalam kemajuan.
 | Mengubah `Kode.gs` | Deploy > Manage deployments > Edit > New version. URL kekal sama. |
 
 Google Sheets itu mengandungi nama dan jawapan pelajar. Jangan kongsikannya secara terbuka.
+
+## Model Blender
+
+Kapal, pokok kurma, pokok zaitun dan oren, tanglung serta tembikar dibina dalam Blender dan dipaparkan dengan Three.js.
+
+- `model/model.blend`: buka dan sunting dalam Blender (5.3 atau lebih baharu).
+- `model/model.glb`: fail yang dibaca oleh permainan. Selepas menyunting, pilih semua model, letakkan setiap satu di titik tengah (0, 0, 0), kemudian **File > Export > glTF 2.0 (.glb)** dengan *Selected Objects* dan *Vertex Colors: Active*, dan gantikan fail ini.
+- Jangan tukar nama model atau nama bahan. Permainan mencarinya mengikut nama.
+- `model/bina-model.py` membina semula semua model. Menjalankannya akan menulis semula kedua-dua fail di atas.
