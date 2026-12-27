@@ -6,6 +6,7 @@ const Talian = {
   butang() { return `<button type="button" class="jl-btg jl-ik jl-sembang" id="jl-sembang" ${this.ada ? '' : 'hidden'}>${Ikon.sembang}<span>${L('Kawan')}</span><b class="jl-bil" ${this.baharu ? '' : 'hidden'}>${this.baharu}</b></button>`; },
   pasang() { const b = U.$('#jl-sembang'); if (b) b.onclick = () => this.buka(); const j = U.$('#jl'); if (j && !U.$('#jl-nama')) j.querySelector('#jl-k').insertAdjacentHTML('afterend', '<div id="jl-nama" aria-hidden="true"></div>'); this.kemasNama(); this.mula(); },
   mula() { if (this._t || API.demo || this.tiada) return; this._t = setTimeout(() => this.segerak(), 600); },
+  segera() { if (API.demo || this.tiada) return; clearTimeout(this._t); this._t = null; this.segerak(); },
   // Kerap apabila ada kawan di tempat yang sama, jarang apabila bersendirian atau sedang menjawab
   jeda() { const J = Jelajah; return this.buang || (!J.hidup || !J.mula ? 30000 : [...this.kawan.values()].some(k => k.k === J.kini) || this.terbuka ? 4000 : 8000); },
   async segerak(extra) {

@@ -425,5 +425,9 @@ Pautan disalin. ~ Link copied. ~ نُسخ الرابط.
 Pautan peribadi ~ Personal link ~ الرابط الخاص
 Menyambung kemajuan anda ~ Restoring your progress ~ جارٍ استعادة تقدّمك
 Kemajuan tidak dapat disambung ~ Progress could not be restored ~ تعذّرت استعادة التقدّم
+Kualiti gambar 3D ~ 3D picture quality ~ جودة الصورة ثلاثية الأبعاد
+Automatik ~ Automatic ~ تلقائي
+HD, paling tajam ~ HD, sharpest ~ عالية الدقة
+Laju, untuk peranti lama ~ Fast, for older devices ~ سريعة للأجهزة القديمة
 Pautan ini tidak sah. ~ This link is not valid. ~ هذا الرابط غير صالح.
 `.trim().split('\n').forEach(b => { const s = b.split(' ~ ').map(x => x.trim()); if (s.length === 3) BAHASA.kamus.set(s[0], s.slice(1)); else console.error('Kamus:', b); });

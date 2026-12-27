@@ -98,12 +98,13 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 - Rumah yang masih berkunci tidak mempunyai tanda. Pintu rumah seterusnya terbuka apabila tajuk semasa kukuh.
 - Dekati الحمار di hadapan rumah الكليات الخمس untuk menguji sifatnya.
 - **Siang, Senja, Malam** menukar langit dan cahaya kota.
-- Kualiti gambar turun sendiri pada peranti yang perlahan. Pelajar juga boleh memilih **Paparan ringkas (tanpa 3D)**, iaitu jalan kota yang sama dalam bentuk gambar.
+- **Kualiti gambar** diatur dalam **Tetapan > Kualiti gambar 3D**: Automatik, HD, atau Laju. Mod Automatik mengurangkan kesan cahaya dahulu jika peranti perlahan, dan menaikkannya semula apabila peranti sudah lancar. Pelajar juga boleh memilih **Paparan ringkas (tanpa 3D)**, iaitu jalan kota yang sama dalam bentuk gambar.
 - Topik yang anda tambah di Bilik guru mendapat rumahnya sendiri secara automatik.
 
 ## Kawan dalam talian dan sembang
 
 - Pelajar yang bermain pada masa yang sama dan berada di tempat yang sama akan nampak watak kawannya bergerak, dengan **tanda nama** di atas kepala. Hanya dua perkataan pertama nama dipaparkan; kelas tidak ditunjukkan.
+- Nama pelajar diminta sebelum jelajah pertama bermula, supaya kawan mengenalinya.
 - Butang **Kawan** membuka sembang: lapan ayat pantas (salam, tahniah, minta petunjuk) dan ruang menaip.
 - **Tapisan** memeriksa bahasa Melayu, Inggeris dan Arab, termasuk ejaan yang disamarkan seperti huruf dijarakkan atau diganti nombor. Pautan dan nombor telefon juga ditahan. Tiada tapisan yang sempurna, jadi semak tab **Sembang** sekali-sekala dan tambah perkataan yang terlepas.
 - Perkataan **keldai** dan **حمار** dibenarkan kerana ia contoh pelajaran. **كلب** dan **خنزير** ditahan kerana lazim digunakan untuk mengeji.
