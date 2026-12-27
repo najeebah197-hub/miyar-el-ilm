@@ -105,7 +105,7 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 
 - Pelajar yang bermain pada masa yang sama dan berada di tempat yang sama akan nampak watak kawannya bergerak, dengan **tanda nama** di atas kepala. Hanya dua perkataan pertama nama dipaparkan; kelas tidak ditunjukkan.
 - Nama pelajar diminta sebelum jelajah pertama bermula, supaya kawan mengenalinya.
-- Butang **Kawan** membuka sembang: lapan ayat pantas (salam, tahniah, minta petunjuk) dan ruang menaip.
+- **Sembang terapung di skrin tanpa kotak.** Mesej keluar sebagai buih dialog dan ruang menaip sentiasa ada: taip, tekan **Enter**, terus taip lagi. Klik dunia 3D (atau **Esc**) untuk berjalan semula; anak panah juga boleh digunakan semasa ruang menaip kosong. Butang **Kawan** atau kekunci **Enter** membawa kursor ke ruang menaip. Lapan ayat pantas muncul semasa menaip.
 - **Tapisan** memeriksa bahasa Melayu, Inggeris dan Arab, termasuk ejaan yang disamarkan seperti huruf dijarakkan atau diganti nombor. Pautan dan nombor telefon juga ditahan. Tiada tapisan yang sempurna, jadi semak tab **Sembang** sekali-sekala dan tambah perkataan yang terlepas.
 - Perkataan **keldai** dan **حمار** dibenarkan kerana ia contoh pelajaran. **كلب** dan **خنزير** ditahan kerana lazim digunakan untuk mengeji.
 - Pergerakan kawan dikemas kini setiap 4 hingga 8 saat, jadi ada kelewatan kecil.

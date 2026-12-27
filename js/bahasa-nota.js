@@ -36,6 +36,8 @@ Kawan dalam talian ~ Friends online ~ الأصدقاء المتصلون
 Belum ada kawan dalam talian sekarang. ~ No friends are online right now. ~ لا يوجد أصدقاء متصلون الآن.
 Belum ada mesej. Mulakan dengan salam. ~ No messages yet. Start with a greeting. ~ لا رسائل بعد. ابدأ بالسلام.
 Sembang ditutup oleh guru. ~ The teacher has closed the chat. ~ أغلق المعلّم المحادثة.
+Dalam talian ~ Online ~ المتصلون
+Sembang ~ Chat ~ المحادثة
 Tulis mesej ~ Write a message ~ اكتب رسالة
 Hantar ~ Send ~ إرسال
 Menghantar… ~ Sending… ~ جارٍ الإرسال…
