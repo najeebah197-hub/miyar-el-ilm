@@ -111,6 +111,8 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 - Pergerakan kawan dikemas kini setiap 4 hingga 8 saat, jadi ada kelewatan kecil.
 - Semuanya melalui Google Sheets anda sendiri. Mesej disimpan dalam helaian **Sembang**.
 
+**Di telefon paparannya minimalis.** Butang Peta, Bawa saya, Kawan dan Cara main menjadi ikon bulat di tepi skrin; maksudnya diterangkan dalam **Cara main**. Ruang menaip terbuka apabila ikon Kawan (buih dialog) diketik, dan tertutup apabila dunia permainan diketik. Dua mesej terkini kekal kelihatan seketika.
+
 ## Jawapan yang disimpan dan mula semula
 
 - Jika halaman dimuat semula atau tertutup, pelajar kembali ke soalan yang sama dengan kepingan yang sudah disusun, cubaan yang sudah dibuat, dan kiraan yang sama. Tempatnya di kota juga disimpan.

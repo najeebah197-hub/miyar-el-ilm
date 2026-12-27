@@ -36,6 +36,9 @@ Kawan dalam talian ~ Friends online ~ الأصدقاء المتصلون
 Belum ada kawan dalam talian sekarang. ~ No friends are online right now. ~ لا يوجد أصدقاء متصلون الآن.
 Belum ada mesej. Mulakan dengan salam. ~ No messages yet. Start with a greeting. ~ لا رسائل بعد. ابدأ بالسلام.
 Sembang ditutup oleh guru. ~ The teacher has closed the chat. ~ أغلق المعلّم المحادثة.
+Lihat semua tempat dan pilih tempat untuk dituju. ~ See every place and choose where to go. ~ شاهد كل الأماكن واختر وجهتك.
+Terus ke soalan seterusnya. ~ Go straight to the next question. ~ انتقل مباشرة إلى السؤال التالي.
+Tegur kawan. Ketik dunia permainan untuk berjalan semula. ~ Greet your friends. Tap the game world to walk again. ~ سلّم على أصدقائك، ثم انقر عالم اللعبة لتعود إلى المشي.
 Dalam talian ~ Online ~ المتصلون
 Sembang ~ Chat ~ المحادثة
 Tulis mesej ~ Write a message ~ اكتب رسالة

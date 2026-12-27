@@ -277,7 +277,8 @@ petua() { if (Simpan.baca('caraJl', false)) return; Simpan.tulis('caraJl', true)
   // Arahan mengikut peranti: sentuhan pada telefon, papan kekunci pada komputer
   cara() {
     if (this.kad || this.sinema || !this.mula) return; const k = x => `<kbd>${x}</kbd>`, a = this.sentuh ? [
-      ['kayu', 'Berjalan', 'Tolak bulatan di kiri ke arah yang anda mahu.'], ['lari', 'Berlari', 'Ketik butang Lari. Kuda juga akan berlari laju. Ketik sekali lagi untuk berjalan.'], ['sapu', 'Menoleh', 'Seret jari pada skrin, di luar bulatan.'], ['kuda', 'Naik atau turun kuda', 'Ketik butang di kanan bawah apabila kuda berada dekat.'], ['tanya', 'Menjawab soalan', 'Pergi kepada orang yang bertanda ?, kemudian ketik butang oren.']
+      ['kayu', 'Berjalan', 'Tolak bulatan di kiri ke arah yang anda mahu.'], ['lari', 'Berlari', 'Ketik butang Lari. Kuda juga akan berlari laju. Ketik sekali lagi untuk berjalan.'], ['sapu', 'Menoleh', 'Seret jari pada skrin, di luar bulatan.'], ['kuda', 'Naik atau turun kuda', 'Ketik butang di kanan bawah apabila kuda berada dekat.'], ['tanya', 'Menjawab soalan', 'Pergi kepada orang yang bertanda ?, kemudian ketik butang oren.'],
+      ['peta', 'Peta', 'Lihat semua tempat dan pilih tempat untuk dituju.'], ['kilat', 'Bawa saya', 'Terus ke soalan seterusnya.'], ['sembang', 'Kawan', 'Tegur kawan. Ketik dunia permainan untuk berjalan semula.']
     ] : [
       ['kayu', 'Berjalan', k('W') + k('A') + k('S') + k('D') + '|atau kekunci arah.'], ['lari', 'Berlari', k('R') + '|atau butang Lari. Kuda juga akan berlari laju. Tekan sekali lagi untuk berjalan.'], ['sapu', 'Menoleh', 'Seret tetikus pada skrin.'], ['kuda', 'Naik atau turun kuda', k('F') + '|apabila kuda berada dekat.'], ['tanya', 'Menjawab soalan', k('E') + '|apabila berada dekat dengan orang yang bertanda ?.']
     ];
