@@ -20,8 +20,9 @@ const Seret = (akar, { dari, ke, jatuh, angkat, ketik }) => {
   };
   const lepas = e => {
     if (!m || e.pointerId !== m.id) return; const { el, bayang } = m, t = bayang && e.type === 'pointerup' ? cari(e.clientX, e.clientY) : null; buang();
-    if (bayang) { baruSeret = true; setTimeout(() => baruSeret = false, 60); if (t) { if (ketik) tanda(null); jatuh(el, t); } }
+    if (bayang) { baruSeret = true; setTimeout(() => baruSeret = false, 60); if (t) { if (ketik) tanda(null); Draf.seret(e, el, t); jatuh(el, t); } }
   };
+  Draf.daftar({ akar, dari, ke, jatuh, batal: () => ketik && tanda(null) });
   addEventListener('pointermove', gerak, { passive: false }); addEventListener('pointerup', lepas); addEventListener('pointercancel', lepas);
   const pantau = new MutationObserver(() => { if (akar.isConnected) return; removeEventListener('pointermove', gerak); removeEventListener('pointerup', lepas); removeEventListener('pointercancel', lepas); buang(); pantau.disconnect(); });
   pantau.observe(App.el(), { childList: true });
@@ -29,6 +30,6 @@ const Seret = (akar, { dari, ke, jatuh, angkat, ketik }) => {
     if (baruSeret) { e.stopPropagation(); e.preventDefault(); return; }
     if (!ketik) return;
     const d = e.target.closest(dari); if (d) { tanda(d === pilih ? null : d); if (pilih) angkat?.(d); return; }
-    const t = e.target.closest(ke); if (t && pilih) { e.stopPropagation(); const x = pilih; tanda(null); jatuh(x, t); }
+    const t = e.target.closest(ke); if (t && pilih) { e.stopPropagation(); const x = pilih; tanda(null); Draf.seret(e, x, t); jatuh(x, t); }
   }, true);
 };

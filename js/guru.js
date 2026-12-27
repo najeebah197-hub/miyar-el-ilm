@@ -17,7 +17,7 @@ const Guru = {
   async muat() {
     App.el().innerHTML = '<div class="kertas lebar"><div><h1>Bilik guru</h1><p>Memuatkan jawapan pelajar…</p></div></div>';
     try {
-      const [r, t] = await Promise.all([API.post('senaraiRekod'), API.topik(), Maju.muat()]);
+      const [r, t] = await Promise.all([API.post('senaraiRekod').then(a => a.filter(x => x.topikId !== '_mula')), API.topik(), Maju.muat()]);
       this.rekod = r.reverse(); Simpan.tulis('cacheTopik', t); App.gabung(t); this.papar();
     } catch (e) {
       if (e.code === 'AUTH') { this.tetap(null); return this.masuk(e.message); }
@@ -29,7 +29,7 @@ const Guru = {
   tapisan() { const f = this.tapis; return this.rekod.filter(r => (!f.kelas || r.kelas === f.kelas) && (!f.topik || r.topikId === f.topik)); },
   papar() {
     if (this.draf) return this.borang();
-    const T = [['maju', 'Kemajuan'], ['faham', 'Kefahaman'], ['jawab', 'Jawapan'], ['topik', 'Topik'], ['tetapan', 'Tetapan kelas']];
+    const T = [['maju', 'Kemajuan'], ['faham', 'Kefahaman'], ['jawab', 'Jawapan'], ['sembang', 'Sembang'], ['topik', 'Topik'], ['tetapan', 'Tetapan kelas']];
     App.el().innerHTML = `<div class="kertas lebar"><div><a class="balik gelap" href="#">Kembali ke permainan</a><h1>Bilik guru</h1>${API.demo ? '<p class="amaran">Mod demo: hanya jawapan pada peranti ini dipaparkan. Isi URL Apps Script dalam js/config.js untuk mengumpul jawapan semua pelajar.</p>' : ''}<nav class="tab">${T.map(x => `<button type="button" data-t="${x[0]}" aria-pressed="${this.tab === x[0]}">${x[1]}</button>`).join('')}</nav><div id="isi"></div></div></div>`;
     U.$('.tab').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { this.tab = b.dataset.t; this.papar(); } };
     this[this.tab]();
@@ -116,6 +116,18 @@ const Guru = {
     const q = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = ' ' + s; return '"' + s.replace(/"/g, '""') + '"'; };
     const b = new Blob(['\ufeff' + baris.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(b); a.download = nama; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  },
+  // Sembang pelajar: semua mesej, termasuk yang ditapis, boleh dibaca dan diurus di sini
+  async sembang() {
+    const e = U.$('#isi'), c = Maju.tetap; e.innerHTML = '<p class="kosong">Memuatkan…</p>'; let h;
+    try { h = await API.post('senaraiSembang'); } catch (err) { if (this.tab !== 'sembang') return; if (err.code === 'AUTH') { this.tetap(null); return this.masuk(err.message); } e.innerHTML = `<p class="kosong">${/tidak dikenali/i.test(err.message) ? 'Bahagian ini memerlukan Kode.gs yang terbaharu. Tampal Kode.gs baharu dalam Apps Script, kemudian Deploy > Manage deployments > Edit > New version.' : U.esc(err.message)}</p>`; return; }
+    if (this.tab !== 'sembang' || !e.isConnected) return;
+    const pil = [['bebas', 'Pelajar boleh menaip (perkataan ditapis)'], ['frasa', 'Ayat sedia ada sahaja'], ['tutup', 'Tutup sembang']], baki = s => ({ Dihantar: 'baik', Ditapis: 'lemah', Dipadam: 'sederhana' }[s] || '');
+    e.innerHTML = `<form class="sempit" id="sbt"><h2>Kawan dan sembang</h2><label class="semak-k"><input type="checkbox" id="sb-kw" ${c.kawan === false ? '' : 'checked'}> Tunjukkan kawan yang bermain pada masa yang sama</label><label>Sembang<select id="sb-md">${pil.map(([v, n]) => `<option value="${v}" ${(c.sembang || 'bebas') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label>Perkataan tambahan yang perlu ditapis, dipisahkan dengan koma<textarea id="sb-tb" rows="2" maxlength="2000">${U.esc(h.tambahan || '')}</textarea></label><p class="kecil">Tapisan memeriksa bahasa Melayu, Inggeris dan Arab, termasuk ejaan yang disamarkan. Pautan dan nombor telefon juga ditahan. Mesej yang ditapis tidak sampai kepada pelajar lain.</p><button class="utama">Simpan</button></form>
+      <h2>Mesej terkini</h2>${API.demo ? '<p class="kosong">Sembang hanya berfungsi apabila permainan disambungkan kepada Apps Script.</p>' : h.mesej.length ? `<div class="gulung"><table class="sb-guru"><thead><tr><th>Masa</th><th>Pelajar</th><th>Mesej</th><th>Status</th><th></th></tr></thead><tbody>${h.mesej.map(m => `<tr><td>${U.esc(new Date(m.masa).toLocaleString('ms-MY', { dateStyle: 'short', timeStyle: 'short' }))}</td><th>${U.esc(m.nama)}<small>${U.esc(m.kelas)}</small></th><td><bdi>${U.esc(m.mesej)}</bdi></td><td><span class="status ${baki(m.status)}">${U.esc(m.status)}</span></td><td>${m.status === 'Dihantar' ? `<button type="button" class="sepi gelap" data-pd="${U.esc(m.id)}">Padam</button>` : ''}<button type="button" class="sepi gelap" data-sk="${U.esc(m.id)}" data-y="${m.disekat ? '' : 1}">${m.disekat ? 'Benarkan semula' : 'Sekat pelajar ini'}</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="kosong">Belum ada mesej.</p>'}`;
+    const buat = async (a, d, k) => { try { await API.post(a, d); U.toast(k); await Maju.muat(); if (this.tab === 'sembang') this.sembang(); } catch (err) { if (err.code === 'AUTH') { this.tetap(null); return this.masuk(err.message); } U.toast(err.message); } };
+    U.$('#sbt').onsubmit = ev => { ev.preventDefault(); buat('simpanTetapan', { tetapan: { kawan: U.$('#sb-kw').checked, sembang: U.$('#sb-md').value, tambahan: U.$('#sb-tb').value } }, 'Tetapan sembang disimpan.'); };
+    U.$$('[data-pd]', e).forEach(b => b.onclick = () => buat('padamSembang', { id: b.dataset.pd }, 'Mesej dipadam.')); U.$$('[data-sk]', e).forEach(b => b.onclick = () => buat('sekatSembang', { id: b.dataset.sk, sekat: !!b.dataset.y }, b.dataset.y ? 'Pelajar ini tidak boleh bersembang.' : 'Pelajar ini boleh bersembang semula.'));
   },
   tetapan() {
     const c = Maju.tetap, u = Maju.urut(), pil = (n, a, v) => `<select id="${n}">${a.map(([x, l]) => `<option value="${x}" ${+x === +v ? 'selected' : ''}>${U.esc(l)}</option>`).join('')}</select>`;

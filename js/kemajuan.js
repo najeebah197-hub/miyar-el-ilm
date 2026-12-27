@@ -37,7 +37,7 @@ const Maju = {
   // Main semula rekod mengikut masa: digunakan oleh bilik guru dan sambungan peranti
   ulang(rekod) {
     const s = {}, k = {}, cub = {}, T = new Map(App.topik.map(t => [t.id, t]));
-    rekod.forEach(r => { const q = this.kunciRekod(r), t = T.get(r.topikId); s[q] = this.mata(r); cub[q] = (cub[q] || 0) + 1; if (t && !k[r.topikId] && this.nilai(t, s).kukuh) k[r.topikId] = 1; });
+    rekod.forEach(r => { if (r.topikId === '_mula') { for (const o of [s, k, cub]) for (const x in o) delete o[x]; return; } const q = this.kunciRekod(r), t = T.get(r.topikId); s[q] = this.mata(r); cub[q] = (cub[q] || 0) + 1; if (t && !k[r.topikId] && this.nilai(t, s).kukuh) k[r.topikId] = 1; });
     return { s, k, cub };
   },
   async muat() { try { const b = await API.tetapan(), d = JSON.stringify(this.tetap); Simpan.tulis('kelasTetap', b || {}); return d !== JSON.stringify(this.tetap); } catch (e) { return false; } },
@@ -47,7 +47,7 @@ const Maju = {
       const d = await API.post('kemajuan', { sid }); if (!d.nama) throw new Error(L('Pautan ini tidak sah.'));
       const p = { sid, nama: d.nama, kelas: d.kelas }, h = this.ulang(d.rekod), siap = {};
       App.topik.forEach(t => this.tugas(t).forEach(x => { if (this.k(x) in h.s) siap[x.kunci] = 1; }));
-      Simpan.tulis('semua', [...Simpan.baca('semua', []).filter(x => x.sid !== sid), p]); Simpan.tulis('pemain', p); Simpan.tulis('siap_' + sid, siap); Simpan.tulis('skor_' + sid, h.s); Simpan.tulis('kukuh_' + sid, h.k);
+      Simpan.tulis('semua', [...Simpan.baca('semua', []).filter(x => x.sid !== sid), p]); Simpan.tulis('pemain', p); Simpan.tulis('siap_' + sid, siap); Simpan.tulis('skor_' + sid, h.s); Simpan.tulis('kukuh_' + sid, h.k); ['sesi', 'draf', 'tempat'].forEach(k => Simpan.buang(`${k}_${sid}`));
       location.replace('#kemajuan');
     } catch (e) { App.el().innerHTML = `<div class="kertas"><h1>${L('Kemajuan tidak dapat disambung')}</h1><p>${U.esc(e.message)}</p><p><a class="utama" href="#">${L('Kembali ke kota')}</a></p></div>`; }
   },

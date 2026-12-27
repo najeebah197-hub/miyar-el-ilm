@@ -6,7 +6,7 @@ const Penunjuk = {
     this.satah ||= new T.PlaneGeometry(1, 1).translate(0, .5, 0);
   },
   rupa(n, st) {
-    const L1 = st === 'siap' ? '' : st === 'kapal' ? L('Naik kapal') : L(st === 'ulang' ? 'Ulang {0} soalan' : '{0} soalan', n), k = `${st}|${L1}`; (this._t ||= new Map()); if (this._t.has(k)) return this._t.get(k);
+    const L1 = st === 'siap' ? '' : st === 'kapal' ? L('Mengembara') : L(st === 'ulang' ? 'Ulang {0} soalan' : '{0} soalan', n), k = `${st}|${L1}`; (this._t ||= new Map()); if (this._t.has(k)) return this._t.get(k);
     const c = document.createElement('canvas'); c.width = 256; c.height = 320; const g = c.getContext('2d'), bulat = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
     const siap = st === 'siap'; g.lineJoin = g.lineCap = 'round'; g.strokeStyle = siap ? '#174a3e' : '#7a3a10'; g.lineWidth = 9;
     g.beginPath(); g.moveTo(100, 196); g.lineTo(128, 236); g.lineTo(156, 196); g.closePath(); g.fillStyle = siap ? '#3fa582' : '#ffb545'; g.fill(); g.stroke();

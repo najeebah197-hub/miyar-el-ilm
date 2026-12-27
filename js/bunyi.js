@@ -30,6 +30,6 @@ const B = {
 const S = { 'ناهق': ['keldai', 'goncang', 'نهيق!'], 'صاهل': ['kuda', 'goncang', 'صهيل!'], 'مفترس': ['singa', 'goncang', 'زئير!'], 'ضاحك': ['ketawa', 'lompat', 'ههههه'], 'ناطق': ['fikir', 'lompat', 'أفكّر'], 'إنسان': ['fikir', 'lompat', 'أفكّر'], 'متنفس': ['nafas', 'nafas', 'شهيق، زفير'], 'ماشٍ': ['jalan', 'jalan', ''] };
 window.Suara = {
   senarai: B, kesan: s => S[s] || ['lekat', 'lompat', ''],
-  main(k) { if (Simpan.baca('senyap', false)) return; try { const a = App._a ||= new AudioContext(); a.resume(); B[k](a, a.currentTime + .03); } catch (e) { /* tiada audio */ } }
+  main(k) { if (Draf.main || Simpan.baca('senyap', false)) return; try { const a = App._a ||= new AudioContext(); a.resume(); B[k](a, a.currentTime + .03); } catch (e) { /* tiada audio */ } }
 };
 }

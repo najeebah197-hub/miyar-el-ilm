@@ -1,5 +1,60 @@
 /* Kamus tambahan: Melayu ~ English ~ العربية, satu baris satu teks */
 `
+Tarik ke bawah ~ Pull down ~ اسحب إلى الأسفل
+Keluar dan berjalan ke tajuk seterusnya ~ Go outside and walk to the next topic ~ اخرج وامشِ إلى الموضوع التالي
+Keluar ke jalan kota ~ Go outside ~ اخرج إلى الشارع
+Keluar ~ Leave ~ خروج
+Mula semula dari awal? ~ Start again from the beginning? ~ هل تبدأ من جديد؟
+Semua jawapan, bintang dan tajuk yang sudah terbuka bagi {0} akan dikosongkan. Anda akan bermula semula di Yunani. ~ All of {0}'s answers, stars and unlocked topics will be cleared. You will start again in Greece. ~ ستُمحى كل إجابات {0} ونجومه وموضوعاته المفتوحة، وستبدأ من جديد في اليونان.
+Langkah ini tidak boleh dibatalkan. ~ This cannot be undone. ~ لا يمكن التراجع عن هذه الخطوة.
+Batal, simpan kemajuan saya ~ Cancel, keep my progress ~ إلغاء، واحتفظ بتقدمي
+Ya, mula semula ~ Yes, start again ~ نعم، ابدأ من جديد
+Kemajuan dikosongkan. Selamat bermula semula. ~ Progress cleared. Welcome back to the start. ~ مُحي التقدم. أهلًا بك في البداية.
+Kemajuan saya ~ My progress ~ تقدّمي
+Jawapan anda disimpan sendiri. Jika halaman dimuat semula, anda menyambung di tempat yang sama. ~ Your answers save themselves. If the page reloads, you carry on from the same place. ~ تُحفظ إجاباتك تلقائيًا. وإذا أُعيد تحميل الصفحة تابعت من الموضع نفسه.
+Mula semula dari awal ~ Start again from the beginning ~ ابدأ من جديد
+Sudah tiba masa mengembara ~ Time to travel ~ حان وقت السفر
+Belum boleh mengembara ~ You cannot travel yet ~ لا يمكنك السفر بعد
+Mengembara ~ Travel ~ السفر
+Tempat seterusnya masih berkunci. Kukuhkan dahulu: ~ The next place is still locked. First master: ~ المكان التالي ما زال مقفلًا. أتقن أولًا:
+Pilih destinasi ~ Choose where to go ~ اختر وجهتك
+Pilih kenderaan ~ Choose how to travel ~ اختر وسيلة السفر
+Kapal layar ~ Sailing ship ~ سفينة شراعية
+Kuda ~ Horse ~ حصان
+Unta ~ Camel ~ جمل
+Tempat ini di seberang laut, jadi hanya kapal boleh sampai. ~ This place is across the sea, so only a ship can reach it. ~ هذا المكان وراء البحر فلا تصل إليه إلا السفينة.
+Teruskan ~ Continue ~ متابعة
+Baca doa menaiki kenderaan ~ Recite the du'a for travelling ~ اقرأ دعاء الركوب
+Maha Suci Allah yang memudahkan kenderaan ini untuk kami, sedang kami tidak mampu menguasainya, dan kepada Tuhan kamilah kami akan kembali. (Az-Zukhruf 43:13-14) ~ Glory be to Him who has made this easy for us, for we could not have done it ourselves, and to our Lord we shall return. (Az-Zukhruf 43:13-14) ~ (سورة الزخرف: ١٣-١٤)
+Sudah baca, jom bertolak ~ I have recited it, let's go ~ قرأته، هيا ننطلق
+Belum lagi ~ Not yet ~ ليس بعد
+Turun dari unta ~ Get off the camel ~ انزل عن الجمل
+Naik unta ~ Ride the camel ~ اركب الجمل
+Tempat lain ~ Other places ~ أماكن أخرى
+Kawan ~ Friends ~ الأصدقاء
+Kawan dalam talian ~ Friends online ~ الأصدقاء المتصلون
+Belum ada kawan dalam talian sekarang. ~ No friends are online right now. ~ لا يوجد أصدقاء متصلون الآن.
+Belum ada mesej. Mulakan dengan salam. ~ No messages yet. Start with a greeting. ~ لا رسائل بعد. ابدأ بالسلام.
+Sembang ditutup oleh guru. ~ The teacher has closed the chat. ~ أغلق المعلّم المحادثة.
+Tulis mesej ~ Write a message ~ اكتب رسالة
+Hantar ~ Send ~ إرسال
+Menghantar… ~ Sending… ~ جارٍ الإرسال…
+Saya ~ Me ~ أنا
+Tutup ~ Close ~ إغلاق
+Gunakan bahasa yang sopan. Cikgu boleh membaca semua mesej. ~ Please be polite. Your teacher can read every message. ~ استعمل كلامًا مهذبًا. يستطيع المعلّم قراءة كل الرسائل.
+Mesej belum dihantar. Semak sambungan internet anda. ~ The message was not sent. Check your internet connection. ~ لم تُرسل الرسالة. تحقق من اتصالك بالإنترنت.
+Mesej ini mengandungi perkataan yang tidak sesuai. Tukar ayat anda dengan bahasa yang sopan. ~ This message contains unsuitable words. Please reword it politely. ~ في هذه الرسالة كلمات غير لائقة. أعد صياغتها بكلام مهذب.
+Pautan dan nombor telefon tidak dibenarkan dalam sembang. ~ Links and phone numbers are not allowed in the chat. ~ لا يُسمح بالروابط ولا بأرقام الهواتف في المحادثة.
+Tunggu sebentar sebelum menghantar mesej lagi. ~ Wait a moment before sending another message. ~ انتظر قليلًا قبل إرسال رسالة أخرى.
+Guru telah menutup sembang untuk anda. ~ The teacher has turned off chat for you. ~ أوقف المعلّم المحادثة عنك.
+Assalamu'alaikum! ~ Assalamu'alaikum! ~ السلام عليكم!
+Wa'alaikumussalam! ~ Wa'alaikumussalam! ~ وعليكم السلام!
+Jom ke sini! ~ Come over here! ~ تعال إلى هنا!
+Tunggu saya! ~ Wait for me! ~ انتظرني!
+Hebat, tahniah! ~ Great, well done! ~ رائع، مبارك!
+Boleh beri petunjuk? ~ Can you give me a hint? ~ هل تعطيني تلميحًا؟
+Jazakumullahu khairan ~ Jazakumullahu khairan ~ جزاكم الله خيرًا
+Jumpa lagi! ~ See you later! ~ إلى اللقاء!
 Cari orang yang bertanda ? ~ Look for the person with a ? mark ~ ابحث عن الشخص الذي فوقه علامة ؟
 Naik kapal ~ Board the ship ~ اركب السفينة
 Cara main ~ How to play ~ طريقة اللعب

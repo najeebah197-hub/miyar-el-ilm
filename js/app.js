@@ -34,7 +34,7 @@ const App = {
   },
   laluan() {
     const h = decodeURIComponent(location.hash.slice(1)); window.scrollTo(0, 0);
-    this.pratonton = false; this.latar(h); if (h && !this.topik.some(x => x.id === h && x.aktif === false)) Jelajah.rehat(); Tetapan.arah(h === 'guru');
+    this.pratonton = false; Draf.tulis(); Draf.rehat(); this.latar(h); if (h && !this.topik.some(x => x.id === h && x.aktif === false)) Jelajah.rehat(); Tetapan.arah(h === 'guru');
     if (h === 'guru') return Guru.mula();
     if (h === 'ulasan') return this.ulasan();
     if (h === 'folder') return Ulang.folder();
@@ -53,7 +53,7 @@ const App = {
     this.main(t, +aras);
   },
   // Latar halaman: kota di luar, bilik belajar ketika menjawab, dan negeri yang sesuai bagi topik 1
-  latar(h) { const [a, b] = h.split('/'); document.body.dataset.latar = a === Rantau.id ? Rantau.dari(b || '') || Rantau.aktif() : b || ['guru', 'ulasan', 'ulangkaji'].includes(a) ? 'bilik' : 'kota'; },
+  latar(h) { const [a, b] = h.split('/'); document.body.dataset.latar = a === Rantau.id ? Rantau.dari(b || '') || Rantau.aktif() : Rantau.wilayah(a) || (b || ['guru', 'ulasan', 'ulangkaji'].includes(a) ? 'bilik' : 'kota'); },
   lampu(t) { const s = this.siap(), g = this.tugas(t); return [1, 2, 3, 4, 5, 6].map(a => { const x = g.filter(y => y.aras === a); return { a, n: x.length, siap: x.filter(y => s[y.kunci]).length }; }); },
   utama() { if (Jelajah.guna()) return Jelajah.papar(this.topik.filter(t => t.aktif !== false)); Bengkel.papar(this.topik.filter(t => t.aktif !== false)); },
   kenal(lalu, baharu) {
@@ -84,9 +84,13 @@ const App = {
     if (!semua.length) return location.hash = topik.id;
     let q = semua.filter(x => !siap[x.kunci]); const ulang = !q.length, adaB = balik !== undefined; if (ulang || this.pratonton || adaB) q = semua;
     let i = 0;
+    // Tempat berhenti disimpan: selepas muat semula, kiraan dan soalannya sama
+    const kSesi = 'sesi_' + (this.pemain?.sid || ''), alamat = location.hash, sesi = f => { if (this.pratonton) return; const a = Simpan.baca(kSesi, {}); f(a); Simpan.tulis(kSesi, a); }, dulu = this.pratonton ? null : Simpan.baca(kSesi, {})[alamat];
+    if (dulu && dulu.i < dulu.q.length) { const peta = new Map(semua.map(x => [x.kunci, x])), cari = k => { if (!peta.has(k)) { const t = this.topik.find(t => k.startsWith(t.id + '|')); if (t) Maju.tugas(t).forEach(x => peta.has(x.kunci) || peta.set(x.kunci, x)); } return peta.get(k); }, l = dulu.q.map(cari); if (l.every(Boolean)) { q = l; i = dulu.i; } }
     const papar = () => {
+      Draf.rehat(); sesi(a => { if (i < q.length) a[alamat] = { q: q.map(x => x.kunci), i }; else delete a[alamat]; });
       if (i >= q.length) return adaB ? (location.hash === balik ? this.laluan() : location.hash = balik) : this.tamat(topik, aras);
-      const x = q[i], t = x.t, mula = Date.now(); if (t.id === Rantau.id) document.body.dataset.latar = Rantau.dari(Rantau.kod(x));
+      const x = q[i], t = x.t; let mula = Date.now(); if (t.id === Rantau.id) document.body.dataset.latar = Rantau.dari(Rantau.kod(x));
       this.el().innerHTML = `<section class="kertas main helai"><header class="bar"><button type="button" class="balik" id="keluar-main">${this.pratonton ? 'Tutup pratonton' : L('Keluar')}</button><p><b>${namaAras(x.aras)}</b> <span lang="ar" class="ar">${U.esc(t.tajuk)}</span></p><p class="kira">${this.pratonton ? '' : Ganjaran.cip()}<span>${i + 1}/${q.length}</span></p><div class="maju"><i style="width:${i / q.length * 100}%"></i></div></header><div class="kotak" id="kotak"></div><div class="maklum" id="maklum" aria-live="polite"></div></section>`;
       U.$('#keluar-main').onclick = () => this.pratonton ? (this.pratonton = false, Guru.papar()) : adaB ? (location.hash === balik ? this.laluan() : location.hash = balik) : location.hash = encodeURIComponent(t.id);
       window.scrollTo(0, 0);
@@ -101,7 +105,7 @@ const App = {
         }
       };
       const akhir = (betul, isi) => {
-        tutup = true; const n = betul === 'Tidak' ? 1 : salah ? 2 : 3, tepat = betul === 'Ya' && !salah, awal = Ganjaran.runut.kini; if (betul === 'Ya') { this.bunyi(true); if (!salah) kertasRaya(16); }
+        tutup = true; Draf.tamat(); sesi(a => { if (a[alamat]) a[alamat].i = i + 1; }); const n = betul === 'Tidak' ? 1 : salah ? 2 : 3, tepat = betul === 'Ya' && !salah, awal = Ganjaran.runut.kini; if (betul === 'Ya') { this.bunyi(true); if (!salah) kertasRaya(16); }
         U.$('#kotak').classList.add('beku');
         // Jawapan disimpan sebaik sahaja selesai, supaya tidak hilang jika halaman ditutup
         if (!this.pratonton) { simpan(betul, false); Ganjaran.catat(tepat); } const r = tepat ? Ganjaran.runut.kini || awal : 0;
@@ -126,8 +130,9 @@ const App = {
         },
         akhir
       };
-      const k = U.$('#kotak');
+      const k = U.$('#kotak'); if (!this.pratonton) mula -= Draf.mula(k, x.kunci);
       x.jenis === 'game' ? Game[t.game].main(k, x.d, c) : x.jenis === 'ingat' ? this.ingat(k, x.d, c) : Soalan[x.jenis](k, x.d, c);
+      if (!this.pratonton) Draf.pulih();
     };
     papar();
   },
@@ -147,13 +152,25 @@ const App = {
     const l = this.lampu(t), n = l.find(x => x.siap < x.n), id = encodeURIComponent(t.id), k = Maju.keadaan().find(x => x.t.id === t.id);
     if (!n && k) {
       const v = k.v, d = Maju.urut()[k.i + 1], raya = k.kukuh && Maju.baru === t.id; Maju.baru = null;
-      this.el().innerHTML = k.kukuh ? `<div class="kertas tamat"><div id="ry" class="ry">${raya && !Bengkel.diam() ? '' : `<div class="pop-kecil besar">${Bengkel.gambar(t)}</div>`}</div><h1>${L('Tajuk ini sudah kukuh')}</h1><p class="lead">${L('Kefahaman anda {0}%.', v.pct ?? 100)} ${d ? `${L('Tajuk seterusnya kini terbuka:')} <bdi class="ar" lang="ar">${U.esc(d.tajuk)}</bdi>` : L('Anda telah melengkapkan semua tajuk.')}</p><p class="kecil" id="st"></p><div class="hero-aksi">${d ? `<a class="utama" href="#${encodeURIComponent(d.id)}">${L('Buka tajuk seterusnya')}</a>` : ''}${v.lemah.length ? `<a class="sepi" href="#${id}/kukuh">${L('Kukuhkan semula')}</a>` : ''}<a class="sepi" href="#kemajuan">${L('Lihat kemajuan')}</a></div></div>`
+      this.el().innerHTML = k.kukuh ? `<div class="kertas tamat"><div id="ry" class="ry">${raya && !Bengkel.diam() ? '' : `<div class="pop-kecil besar">${Bengkel.gambar(t)}</div>`}</div><h1>${L('Tajuk ini sudah kukuh')}</h1><p class="lead">${L('Kefahaman anda {0}%.', v.pct ?? 100)} ${d ? `${L('Tajuk seterusnya kini terbuka:')} <bdi class="ar" lang="ar">${U.esc(d.tajuk)}</bdi>` : L('Anda telah melengkapkan semua tajuk.')}</p><p class="kecil" id="st"></p><div class="hero-aksi"><a class="utama" id="klr-rumah" href="#">${L(d ? Jelajah.guna() ? 'Keluar dan berjalan ke tajuk seterusnya' : 'Keluar ke jalan kota' : 'Keluar')}</a>${v.lemah.length ? `<a class="sepi" href="#${id}/kukuh">${L('Kukuhkan semula')}</a>` : ''}<a class="sepi" href="#kemajuan">${L('Lihat kemajuan')}</a></div></div>`
         : `<div class="kertas tamat belum-kukuh"><h1>${L('Hampir kukuh')}</h1><div class="tolok" role="img" aria-label="${v.pct}%"><i style="--w:${v.pct}%"></i><b style="inset-inline-start:${Maju.tetap.had}%">${Maju.tetap.had}%</b></div><p class="lead">${Maju.perlu(v)} ${L('Teliti semula {0} soalan yang mengelirukan, kemudian tajuk seterusnya akan terbuka.', v.lemah.length)}</p><ul class="lemah-s">${v.lemah.slice(0, 5).map(y => `<li>${U.t(L(y.label))}</li>`).join('')}</ul><p class="kecil" id="st"></p><div class="hero-aksi"><a class="utama" href="#${id}/kukuh">${L('Kukuhkan semula')}</a>${t.gerak?.length ? `<a class="sepi" href="#${id}/buku">${L('Tonton semula buku pop-up')}</a>` : ''}<a class="sepi" href="#ulangkaji/kad/${id}">${L('Kad ulang kaji')}</a></div></div>`;
+      const kl = U.$('#klr-rumah'); if (kl) kl.onclick = () => { Jelajah.sasar = t.id; };
       if (raya && !Bengkel.diam()) Buku.raya(U.$('#ry'), t, d);
       return this.status();
     }
     this.el().innerHTML = `<div class="kertas tamat"><div class="pop-kecil besar">${Bengkel.gambar(t)}</div><h1>${n ? L('Lampu {0} menyala', namaAras(aras)) : L('Semua lampu menyala')}</h1><p class="lampu">${l.map(x => `<i class="mentol ${x.n && x.siap === x.n ? 'on' : ''}"></i>`).join('')}</p><p class="lead" id="st"></p><div class="hero-aksi">${n ? `<a class="utama" href="#${encodeURIComponent(t.id)}/${n.a}">${L('Teruskan ke {0}', namaAras(n.a))}</a>` : `<a class="utama" href="#">${L('Pilih tajuk lain')}</a>`}<a class="sepi" href="#${encodeURIComponent(t.id)}">${L('Lihat semua aras')}</a></div></div>`;
     this.status();
+  },
+  // Mula semula: kemajuan pada peranti dikosongkan dan guru diberitahu; jawapan lama kekal dalam simpanan guru
+  reset() {
+    const d = U.$('#dlg'), p = this.pemain; if (!p) return; d.onclick = d.onclose = null;
+    d.innerHTML = `<form method="dialog"><h2>${L('Mula semula dari awal?')}</h2><p>${L('Semua jawapan, bintang dan tajuk yang sudah terbuka bagi {0} akan dikosongkan. Anda akan bermula semula di Yunani.', U.esc(p.nama))}</p><p>${L('Langkah ini tidak boleh dibatalkan.')}</p><div class="aksi"><button type="submit" class="utama" value="">${L('Batal, simpan kemajuan saya')}</button><button type="submit" class="sepi gelap" id="rs-ya" value="ya">${L('Ya, mula semula')}</button></div></form>`;
+    d.returnValue = ''; if (!d.open) d.showModal(); d.onclose = () => { d.onclose = null; if (d.returnValue === 'ya') this.kosongkan(); };
+  },
+  kosongkan() {
+    const p = this.pemain; ['siap', 'skor', 'kukuh', 'lemah', 'sesi', 'draf', 'tempat', 'runut', 'lencana', 'kad'].forEach(k => Simpan.buang(`${k}_${p.sid}`)); Simpan.buang('buku'); Simpan.buang('bukuHal');
+    API.rekod({ id: U.id(), sid: p.sid, nama: p.nama, kelas: p.kelas, topikId: '_mula', topik: 'Mula semula', aras: 1, tugas: 'Pelajar memulakan semula dari awal', jawapan: '', betul: 'Semak', cubaan: 1, alasan: '', saat: 0 });
+    Draf.kini = null; Jelajah.lupa(); Bengkel.dibuka = false; U.toast(L('Kemajuan dikosongkan. Selamat bermula semula.')); location.hash.length > 1 ? location.hash = '' : this.laluan();
   },
   status() {
     const st = () => { const e = U.$('#st'); if (e) e.textContent = L(API.demo ? 'Mod demo: jawapan disimpan pada peranti ini.' : Simpan.baca('giliran', []).length ? 'Jawapan disimpan pada peranti ini dan akan dihantar sebaik sahaja ada sambungan.' : 'Jawapan anda sudah sampai kepada guru.'); };
@@ -168,7 +185,7 @@ const App = {
     } catch (err) { e.innerHTML = `<p>${L('Ulasan tidak dapat dimuatkan.')} ${U.esc(err.message)}</p>`; }
   },
   bunyi(ok) {
-    if (Simpan.baca('senyap', false)) return;
+    if (Draf.main || Simpan.baca('senyap', false)) return;
     if (ok === 'kertas') { try { const a = this._a ||= new AudioContext(), n = a.sampleRate * .32, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n) ** 2 * .1; const s = a.createBufferSource(), f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; s.buffer = b; s.connect(f).connect(a.destination); s.start(); } catch (e) { /* tiada audio */ } return; }
     try { const a = this._a ||= new AudioContext(), t = a.currentTime; (ok ? [523, 659, 784] : [220]).forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(.0001, t + i * .09); g.gain.exponentialRampToValueAtTime(.12, t + i * .09 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .09 + .3); o.connect(g).connect(a.destination); o.start(t + i * .09); o.stop(t + i * .09 + .32); }); } catch (e) { /* tiada audio */ }
   }

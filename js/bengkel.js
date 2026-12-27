@@ -9,7 +9,7 @@ const masjid = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"
 window.Bengkel = {
   seni: { pokok, palma, rumah, masjid },
   dibuka: false,
-  diam: () => matchMedia('(prefers-reduced-motion:reduce)').matches,
+  diam: () => Draf.main || matchMedia('(prefers-reduced-motion:reduce)').matches,
   // Gambar rumah tajuk diambil daripada kota 3D mengikut mod cahaya. Tajuk tambahan guru memakai pemandangan kota.
   gambar: t => t && window.TOPIK_ASAL.some(x => x.id === t.id) ? `<img class="gb" data-gb="topik/${t.id}" src="${gbr(`img/topik/${t.id}-${Tetapan.v.mod}.webp`)}" width="640" height="400" alt="" loading="lazy">` : '<span class="gb gb-kota"></span>',
   babak(g) { return this.gambar(window.TOPIK_ASAL.find(x => x.game === g)); },

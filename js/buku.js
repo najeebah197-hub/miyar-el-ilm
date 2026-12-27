@@ -51,9 +51,9 @@ const Buku = window.Buku = {
   urai: s => String(s || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 6).map(x => { const [g, ...n] = x.split('='); return n.length || nampak(g.trim()) ? { g: g.trim(), n: n.join('=').trim() } : { g: 'kad', n: x }; }),
   // Bina pentas ke dalam elemen e. Pulangkan kawalan { babak, tarik, tutup }
   pentas(e, tajuk, masa = 0) {
-    e.innerHTML = `<div class="panggung" data-masa="${masa}" dir="ltr"><div class="b-kam b-bawah"><div class="b-meja"></div><i class="b-pensel"></i><i class="b-batu"></i><div class="b-papan"></div><button type="button" class="b-tab" tabindex="-1" aria-hidden="true"><span></span></button><div class="b-muka ki"></div><div class="b-muka ka"></div></div>
-      <div class="b-kam b-atas"><div class="b-benda daun"></div><div class="b-benda cawan"></div><div class="b-buku"><div class="b-kulit"><div class="depan"><span class="ar" lang="ar">${U.esc(tajuk)}</span></div><div class="b-muka ki"></div></div><div class="b-lembar"><i></i><i class="blk"></i></div><div class="b-isi"></div></div>${hudhud}</div></div>`;
-    const pg = U.$('.panggung', e), kam = U.$$('.b-kam', e), isi = U.$('.b-isi', e), tab = U.$('.b-tab', e), diam = Bengkel.diam();
+    e.innerHTML = `<div class="panggung" data-masa="${masa}" dir="ltr"><div class="b-kam b-bawah"><div class="b-meja"></div><i class="b-pensel"></i><i class="b-batu"></i><div class="b-papan"></div><div class="b-muka ki"></div><div class="b-muka ka"></div></div>
+      <div class="b-kam b-atas"><div class="b-benda daun"></div><div class="b-benda cawan"></div><div class="b-buku"><div class="b-kulit"><div class="depan"><span class="ar" lang="ar">${U.esc(tajuk)}</span></div><div class="b-muka ki"></div></div><div class="b-lembar"><i></i><i class="blk"></i></div><div class="b-isi"></div></div>${hudhud}</div></div><button type="button" class="b-tarik" tabindex="-1" aria-hidden="true"><i></i><span></span><i></i></button>`; e.classList.add('b-bingkai');
+    const pg = U.$('.panggung', e), kam = U.$$('.b-kam', e), isi = U.$('.b-isi', e), tab = U.$('.b-tarik', e), diam = Bengkel.diam();
     U.$('.daun', e).innerHTML = `<svg viewBox="0 0 120 150"><path d="M34 100h52l-7 48H41z" fill="#8f78d8"/><path d="M64 100h22l-7 48H64z" fill="#735cc0"/><path d="M60 100V56m0 30L34 62m26 14 28-24" stroke="#418570" stroke-width="4" fill="none"/><circle cx="32" cy="52" r="20" fill="#6bbf9a"/><circle cx="62" cy="34" r="24" fill="#8fd9b6"/><circle cx="92" cy="48" r="19" fill="#58a88e"/></svg>`;
     U.$('.cawan', e).innerHTML = `<svg viewBox="0 0 120 110"><path class="uap" d="M46 34q-8-10 0-18t0-16m24 34q-8-10 0-18t0-16" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/><path d="M18 40h76v36a30 30 0 0 1-30 30H48a30 30 0 0 1-30-30z" fill="#74a3de"/><path d="M70 40h24v36a30 30 0 0 1-30 30h-6q14-26 12-66z" fill="#5b8bc9"/><path d="M94 50h10a12 12 0 0 1 0 26H94" stroke="#5b8bc9" stroke-width="8" fill="none"/></svg>`;
     const D = { x: 0, y: 0, m: 0 }, K = { rx: 62, rz: -9, s: .74, x: 0, y: 0 }, T = { ...K, x: 210 }; let hidup = true, raf, skala = 1; Object.assign(K, T);
@@ -62,7 +62,7 @@ const Buku = window.Buku = {
       const ayun = diam ? 0 : Math.sin(t / 2600) * 1.6; const tf = `scale(${(K.s * skala).toFixed(4)}) rotateX(${(K.rx + D.y).toFixed(2)}deg) rotateZ(${(K.rz + ayun + D.x).toFixed(2)}deg) translate(${(-K.x).toFixed(1)}px,${(-K.y).toFixed(1)}px)`; kam.forEach(x => x.style.transform = tf); raf = requestAnimationFrame(bingkai); };
     raf = requestAnimationFrame(bingkai);
     // Seret latar untuk memusingkan kamera
-    pg.onpointerdown = ev => { if (ev.target.closest('.b-tab')) return; D.p = { x: ev.clientX, y: ev.clientY, tx: D.tx || 0, ty: D.ty || 0 }; pg.setPointerCapture(ev.pointerId); };
+    pg.onpointerdown = ev => { D.p = { x: ev.clientX, y: ev.clientY, tx: D.tx || 0, ty: D.ty || 0 }; pg.setPointerCapture(ev.pointerId); };
     pg.onpointermove = ev => { if (!D.p) return; D.tx = Math.max(-42, Math.min(42, D.p.tx - (ev.clientX - D.p.x) * .16)); D.ty = Math.max(-22, Math.min(14, D.p.ty - (ev.clientY - D.p.y) * .1)); };
     pg.onpointerup = pg.onpointercancel = () => { D.p = null; };
     const tutup = () => { hidup = false; cancelAnimationFrame(raf); ro.disconnect(); };
@@ -103,21 +103,21 @@ const Buku = window.Buku = {
       if (a.sedia) await a.sedia(c, kini.P); await J(700); c.siap = true; pg.classList.add('sedia');
     };
     c.B = () => B; c.simpan = o => { B.push(o); return o; };
-    c.tarik = async () => { if (!kini || !c.siap) return false; c.siap = false; pg.classList.remove('sedia'); pg.classList.add('ditarik', 'terang'); tab.style.translate = ''; c.bunyi('kertas'); await J(500); const v = kini.a.kamera || {}; Object.assign(T, { rx: 62, rz: 5, s: .86, y: 14, ...v }); D.tx = D.ty = 0; await kini.a.main(c, kini.P); await J(500); Object.assign(T, { rx: 62, rz: -3, s: .77, y: 0 }); return true; };
+    c.tarik = async () => { if (!kini || !c.siap) return false; c.siap = false; pg.classList.remove('sedia'); pg.classList.add('ditarik', 'terang'); c.bunyi('kertas'); await J(500); const v = kini.a.kamera || {}; Object.assign(T, { rx: 62, rz: 5, s: .86, y: 14, ...v }); D.tx = D.ty = 0; await kini.a.main(c, kini.P); await J(500); Object.assign(T, { rx: 62, rz: -3, s: .77, y: 0 }); return true; };
     // Tab boleh ditarik keluar dengan jari atau tetikus
-    let tr = null; tab.onpointerdown = ev => { if (c.siap) { tr = { y: ev.clientY }; tab.setPointerCapture(ev.pointerId); } };
-    tab.onpointermove = ev => { if (tr) { tr.d = Math.max(0, Math.min(70, (ev.clientY - tr.y) * 1.6)); tab.style.translate = `0 ${tr.d}px`; } };
-    tab.onpointerup = tab.onpointercancel = () => { if (!tr) return; const d = tr.d || 0; tr = null; tab.style.translate = ''; if (d > 26 || d < 5) c.tertarik?.(); };
+    let tr = null; tab.onpointerdown = ev => { if (c.siap) { tr = { y: ev.clientY }; tab.setPointerCapture(ev.pointerId); tab.classList.add('dipegang'); } };
+    tab.onpointermove = ev => { if (tr) { tr.g = Math.hypot(ev.clientY - tr.y) > 5 || tr.g; tr.d = Math.max(0, Math.min(64, ev.clientY - tr.y)); tab.style.setProperty('--tarik', tr.d + 'px'); } };
+    tab.onpointerup = tab.onpointercancel = () => { if (!tr) return; const d = tr.d || 0, g = tr.g; tr = null; tab.classList.remove('dipegang'); tab.style.removeProperty('--tarik'); if (d > 22 || !g) c.tertarik?.(); };
     return c;
   },
   // Halaman penuh untuk satu topik
   papar(t, balik) {
-    const g = t.gerak, id = encodeURIComponent(t.id), selesai = balik || (() => location.hash = `${id}/${App.lampu(t).find(x => x.siap < x.n)?.a || 1}`); let i = 0; const ke = h => location.hash.slice(1) === h ? App.laluan() : location.hash = h;
+    const g = t.gerak, id = encodeURIComponent(t.id), selesai = balik || (() => location.hash = `${id}/${App.lampu(t).find(x => x.siap < x.n)?.a || 1}`); let i = Math.min(Simpan.baca('bukuHal', {})[t.id] || 0, g.length - 1); const hal = n => { const s = Simpan.baca('bukuHal', {}); if (n) s[t.id] = n; else delete s[t.id]; Simpan.tulis('bukuHal', s); }, ke = h => location.hash.slice(1) === h ? App.laluan() : location.hash = h;
     App.el().innerHTML = `<section class="kertas buku-hal"><header class="bar"><button type="button" class="balik" id="bk-klr">${L('Keluar')}</button><p><span lang="ar" class="ar">${U.esc(t.tajuk)}</span></p><p class="kira" id="bk-n"></p></header><div id="bk-p"></div><div class="b-teks"><p id="bk-t" aria-live="polite"></p><div class="hero-aksi"><button type="button" class="utama" id="bk-u" disabled></button></div></div></section>`;
-    const c = this.pentas(U.$('#bk-p'), t.tajuk), tk = U.$('#bk-t'), u = U.$('#bk-u'); U.$('.b-tab span').textContent = L('Tarik');
+    const c = this.pentas(U.$('#bk-p'), t.tajuk), tk = U.$('#bk-t'), u = U.$('#bk-u'); { const b = U.$('.b-tarik'); b.classList.add('ada'); U.$('span', b).textContent = L('Tarik ke bawah'); }
     const tulis = (s, k) => { tk.className = k || ''; tk.innerHTML = U.t(L(s)); if (!Bengkel.diam()) tk.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, 420); };
     const buka = async () => { u.disabled = true; u.textContent = L('Tarik tab'); U.$('#bk-n').textContent = `${i + 1}/${g.length}`; tulis(g[i].teks); if (await c.ok(c.babak(g[i], i))) { u.disabled = false; u.onclick = tarik; } };
-    const tarik = async () => { if (u.disabled) return; u.disabled = true; if (!await c.ok(c.tarik())) return; tulis(g[i].simpul, 'simpul'); if (i === g.length - 1) c.hudhud(); u.disabled = false; u.textContent = L(i < g.length - 1 ? 'Selak halaman' : balik ? 'Tutup' : 'Mula bermain'); u.onclick = () => { if (i < g.length - 1) { i++; buka(); } else { this.lihat(t.id); c.tutup(); selesai(); } }; };
+    const tarik = async () => { if (u.disabled) return; u.disabled = true; if (!await c.ok(c.tarik())) return; tulis(g[i].simpul, 'simpul'); if (i === g.length - 1) c.hudhud(); u.disabled = false; u.textContent = L(i < g.length - 1 ? 'Selak halaman' : balik ? 'Tutup' : 'Mula bermain'); u.onclick = () => { if (i < g.length - 1) { hal(++i); buka(); } else { hal(0); this.lihat(t.id); c.tutup(); selesai(); } }; };
     c.tertarik = tarik; U.$('#bk-klr').onclick = () => { this.lihat(t.id); c.tutup(); balik ? balik() : ke(id); };
     buka();
   },

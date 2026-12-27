@@ -7,7 +7,8 @@ const U = {
   $: (s, r = document) => r.querySelector(s),
   $$: (s, r = document) => [...r.querySelectorAll(s)],
   id: () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''),
-  kocok(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  rawak: Math.random,
+  kocok(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(U.rawak() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
   unik: a => [...new Set(a)],
   samaSet: (a, b) => a.length === b.length && a.every(x => b.includes(x)),
   toast(m) { const e = U.$('#toast'); e.textContent = m; e.classList.add('ada'); clearTimeout(U._t); U._t = setTimeout(() => e.classList.remove('ada'), 3200); }
@@ -15,6 +16,7 @@ const U = {
 const Simpan = {
   _m: {},
   baca(k, d) { try { const v = localStorage.getItem('mantiq_' + k); return v ? JSON.parse(v) : d; } catch (e) { return this._m[k] ?? d; } },
+  buang(k) { delete this._m[k]; try { localStorage.removeItem('mantiq_' + k); } catch (e) { /* memori sahaja */ } },
   tulis(k, v) { this._m[k] = v; try { localStorage.setItem('mantiq_' + k, JSON.stringify(v)); } catch (e) { /* storan disekat: kekal dalam memori */ } }
 };
 const API = {
@@ -61,7 +63,9 @@ const Demo = {
   rekod({ senarai }) { const a = Simpan.baca('dRekod', []); senarai.forEach(r => { if (!a.some(x => x.id === r.id)) a.push({ ...r, masa: new Date().toISOString(), markah: '', ulasan: '' }); }); Simpan.tulis('dRekod', a); return {}; },
   maklumBalas: ({ sid }) => Simpan.baca('dRekod', []).filter(r => r.sid === sid && (r.markah !== '' || r.ulasan)),
   kemajuan({ sid }) { const r = Simpan.baca('dRekod', []).filter(x => x.sid === sid); return { nama: r.at(-1)?.nama, kelas: r.at(-1)?.kelas, rekod: r }; },
-  simpanTetapan({ tetapan }) { Simpan.tulis('dTetap', tetapan); return tetapan; },
+  simpanTetapan({ tetapan }) { const t = { ...Simpan.baca('dTetap', {}), ...tetapan }; Simpan.tulis('dTetap', t); return t; },
+  segerak() { throw new Error('Tindakan tidak dikenali.'); },
+  senaraiSembang: () => ({ mesej: [], tambahan: '' }), padamSembang: () => ({}), sekatSembang: () => ({}),
   login: () => ({ token: 'demo' }),
   senaraiRekod: () => Simpan.baca('dRekod', []),
   semak({ id, markah, ulasan }) { const a = Simpan.baca('dRekod', []); Object.assign(a.find(x => x.id === id), { markah, ulasan }); Simpan.tulis('dRekod', a); return {}; },

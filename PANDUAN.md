@@ -53,6 +53,7 @@ git push -u origin main
 - **Kemajuan**: tajuk yang sedang dipelajari oleh setiap pelajar, peratus kefahaman bagi setiap tajuk, dan senarai pelajar yang mungkin memerlukan bantuan. Klik nama untuk melihat enam aras Bloom dan soalan yang masih mengelirukan.
 - **Kefahaman**: peratus setiap pelajar bagi enam aras Bloom, serta soalan yang paling mengelirukan.
 - **Jawapan**: setiap percubaan, termasuk pilihan yang salah. Semua jawapan sudah disemak secara automatik. Jika mahu, beri markah 0 hingga 3 dan ulasan; pelajar membacanya di "Ulasan" pada peranti yang sama.
+- **Sembang**: semua mesej pelajar, termasuk yang ditapis. Di sini anda boleh memadam mesej, menyekat seorang pelajar, menambah perkataan yang perlu ditapis, membenarkan ayat sedia ada sahaja, atau menutup sembang dan paparan kawan.
 - **Topik**: tambah, sunting, sembunyikan atau padam. Untuk topik baharu, pilih satu daripada 15 permainan dan foldernya, klik **Isi dengan contoh**, ubah kandungannya, **Tonton buku pop-up**, **Cuba main**, kemudian **Simpan topik**.
 - **Tetapan kelas**: kunci tajuk, sasaran kefahaman, tajuk yang dibuka, dan kata laluan.
 
@@ -68,7 +69,17 @@ Pelajar memilih watak lelaki atau perempuan serta warna pakaian sebelum bermula.
 | بغداد (negeri Arab) | عند العرب | سوق الشعر، دار الترجمة |
 | أوروبا (Barat) | في الغرب | الجامعة، المرصد |
 
-Kapal hanya belayar selepas semua soalan di tempat itu dijawab. Selepas Topik 1 kukuh, kapal membawa pelajar ke kota ilmu. Di sana setiap rumah ialah satu tajuk, dan tajuk terakhir berada di dewan besar di hujung jalan. Soalan yang anda tambah pada Topik 1 muncul di مدرسة أرسطو.
+Soalan yang anda tambah pada Topik 1 muncul di مدرسة أرسطو. Selepas itu perjalanan bersambung:
+
+| Tempat | Tajuk |
+|---|---|
+| مدينة العلم (kota ilmu) | مبادئ علم المنطق hingga المعرِّفات, dan semua topik yang anda tambah sendiri |
+| القاهرة (Kaherah, di tebing Nil) | القضايا وأحكامها, الحملية, الشرطية, التناقض, العكس المستوي |
+| قرطبة (Kordoba, Andalus) | القياس الاقتراني, القياس الاستثنائي |
+
+- Apabila satu tajuk kukuh, pelajar **keluar dari rumah itu dahulu**, kemudian berjalan atau menunggang ke rumah seterusnya.
+- Apabila semua tajuk di satu tempat selesai, pelajar pergi ke pelabuhan dan memilih **kapal layar, kuda atau unta**. Ke Eropah hanya kapal boleh digunakan.
+- **Doa menaiki kenderaan** (az-Zukhruf 13-14) dipaparkan sebelum setiap perjalanan dan pada permulaan jelajah.
 
 | Tindakan | Komputer | Telefon |
 |---|---|---|
@@ -76,7 +87,7 @@ Kapal hanya belayar selepas semua soalan di tempat itu dijawab. Selepas Topik 1 
 | Berlari, atau kuda berlari laju | R atau butang **Lari** (Shift sambil ditahan juga boleh) | Butang **Lari** di kanan bawah |
 | Menoleh | Seret tetikus | Seret skrin |
 | Berbual dengan guru | E | Butang di kanan bawah |
-| Naik atau turun kuda | F | Butang di kanan bawah |
+| Naik atau turun kuda atau unta | F | Butang di kanan bawah |
 | Peta | M | Butang Peta |
 | Baca arahan semula | Butang **Cara main** | Butang **Cara main** |
 
@@ -89,6 +100,21 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 - **Siang, Senja, Malam** menukar langit dan cahaya kota.
 - Kualiti gambar turun sendiri pada peranti yang perlahan. Pelajar juga boleh memilih **Paparan ringkas (tanpa 3D)**, iaitu jalan kota yang sama dalam bentuk gambar.
 - Topik yang anda tambah di Bilik guru mendapat rumahnya sendiri secara automatik.
+
+## Kawan dalam talian dan sembang
+
+- Pelajar yang bermain pada masa yang sama dan berada di tempat yang sama akan nampak watak kawannya bergerak, dengan **tanda nama** di atas kepala. Hanya dua perkataan pertama nama dipaparkan; kelas tidak ditunjukkan.
+- Butang **Kawan** membuka sembang: lapan ayat pantas (salam, tahniah, minta petunjuk) dan ruang menaip.
+- **Tapisan** memeriksa bahasa Melayu, Inggeris dan Arab, termasuk ejaan yang disamarkan seperti huruf dijarakkan atau diganti nombor. Pautan dan nombor telefon juga ditahan. Tiada tapisan yang sempurna, jadi semak tab **Sembang** sekali-sekala dan tambah perkataan yang terlepas.
+- Perkataan **keldai** dan **حمار** dibenarkan kerana ia contoh pelajaran. **كلب** dan **خنزير** ditahan kerana lazim digunakan untuk mengeji.
+- Pergerakan kawan dikemas kini setiap 4 hingga 8 saat, jadi ada kelewatan kecil.
+- Semuanya melalui Google Sheets anda sendiri. Mesej disimpan dalam helaian **Sembang**.
+
+## Jawapan yang disimpan dan mula semula
+
+- Jika halaman dimuat semula atau tertutup, pelajar kembali ke soalan yang sama dengan kepingan yang sudah disusun, cubaan yang sudah dibuat, dan kiraan yang sama. Tempatnya di kota juga disimpan.
+- Untuk bermula dari awal: **Tetapan > Mula semula dari awal**, kemudian sahkan. Kemajuan pelajar itu dikosongkan, tetapi rekod jawapan lama masih ada dalam Google Sheets anda.
+- Simpanan soalan yang separuh dijawab berada pada peranti itu. Pada peranti lain, pelajar menyambung daripada soalan yang sudah siap.
 
 ## Tajuk yang berkunci
 
@@ -176,7 +202,7 @@ Untuk menulis soalan sendiri: **Bilik guru > Topik > Sunting**. Pilih jenisnya d
 
 ## Jika versi lama sudah dipasang
 
-**`Kode.gs` berubah sejak versi buku pop-up.** Jika versi itu sudah anda pasang, langkau perenggan ini. Tampal versi baharu, simpan, kemudian **Deploy > Manage deployments > Edit > New version > Deploy**. URL dan data lama kekal. Tidak perlu menjalankan setup semula.
+**`Kode.gs` berubah dalam versi ini** (kawan dalam talian dan sembang). Tampal versi baharu, simpan, kemudian **Deploy > Manage deployments > Edit > New version > Deploy**. URL dan data lama kekal. Tidak perlu menjalankan setup semula.
 
 Kemudian gantikan fail permainan dan jalankan:
 
@@ -184,7 +210,7 @@ Kemudian gantikan fail permainan dan jalankan:
 git add .
 ```
 ```bash
-git commit -m "Aksi berlari, arahan telefon dan ikon ringkas"
+git commit -m "Kemas kini permainan"
 ```
 ```bash
 git push
@@ -209,6 +235,7 @@ Jawapan yang sudah dihantar pada versi lama dikira dalam kemajuan.
 | Masalah | Penyelesaian |
 |---|---|
 | Masih tertulis "Mod demo" | `js/config.js` belum diisi atau belum di-push. Tekan Ctrl+Shift+R selepas push. |
+| Butang **Kawan** tidak muncul | `Kode.gs` baharu belum dipasang sebagai versi baharu, atau paparan kawan dimatikan dalam tab Sembang. |
 | Lupa kata laluan | Dalam Apps Script, jalankan `resetKataLaluan` dan lihat Execution log. |
 | "Database belum disediakan" | Jalankan `setupAppEnvironment`. |
 | Halaman 404 | `index.html` mesti berada di root repository, bukan di dalam folder lain. |
