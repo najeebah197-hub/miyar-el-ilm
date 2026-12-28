@@ -1,6 +1,6 @@
 """Model Blender untuk Mi'yar El 'Ilm. Jalankan: blender -b -P bina-model.py  (atau python dengan modul bpy)
 Hasil: model.glb (dibaca oleh permainan) dan model.blend (untuk disunting dalam Blender).
-Nama bahan = bahan permainan (kayu, kain, logam, lampu, daun, plaster); akhiran _w = warna diberi oleh permainan."""
+Nama bahan = bahan permainan (kayu, kain, logam, lampu, daun, dedaun, plaster); akhiran _w = warna diberi oleh permainan."""
 import bpy, bmesh, math, os, random
 from mathutils import Vector as V, Matrix, noise
 from mathutils.bvhtree import BVHTree
@@ -142,29 +142,46 @@ def kurma():
         for j in range(9): o = bmesh.new(); bmesh.ops.create_icosphere(o, subdivisions=1, radius=.062); o.transform(Matrix.Translation(b + V((R.uniform(-.12, .12), R.uniform(-.12, .12), R.uniform(-.3, .05))))); m.tambah('licin', o, lin(0x9a4a22))
     return m.siap(jauh=.9, kuat=.6)
 
-# ---- Zaitun: batang berpintal, rimbunan dan daun lepas ----
+# ---- Pokok fraktal: setiap dahan bercabang menjadi salinan kecil dirinya. Daun ialah kad bertopeng alfa (bahan dedaun) ----
+def kad(b, uv, p, d, s, l, w, jenis):
+    """Satu kad daun: pangkal di p, tumbuh ke arah d. jenis 0 = ranting berdaun, 1 = dahan pain"""
+    f = b.faces.new([b.verts.new(x) for x in (p - s * w / 2, p + s * w / 2, p + s * w / 2 + d * l, p - s * w / 2 + d * l)]); u = jenis * .5
+    for lp, t in zip(f.loops, ((u + .005, .005), (u + .495, .005), (u + .495, .995), (u + .005, .995))): lp[uv].uv = t
+def fraktal(m, R, p, d, l, r, had, warna, hujung, k=0):
+    """had: senarai (bilangan cabang, sudut) bagi setiap peringkat"""
+    n = 4 if k < 2 else 3; T = [p]; e = d.copy(); lk = V((R.gauss(0, 1), R.gauss(0, 1), 0)) * .16
+    for i in range(n): e = (e + lk / n * (1 if i % 2 else -.7) + V((0, 0, .05))).normalized(); T.append(T[-1] + e * l / n)
+    akhir = k == len(had); b = tiub(T, lambda t: r * (1 - t * (.75 if akhir else .32)), (10, 7, 5, 4, 3, 3)[k], False)
+    if k == 0:
+        for v in b.verts: q = math.atan2(v.co.y, v.co.x) + v.co.z * 1.7; h = max(0, 1 - v.co.z / .5); g = 1 + .12 * sin(q * 5) + h * h * .55; v.co.x *= g; v.co.y *= g
+    m.tambah('kayu', b, tuple(c * R.uniform(.88, 1.08) for c in warna))
+    if k >= len(had) - 1: hujung += [(T[-1], e)] + ([(T[2], e)] if akhir else [])
+    if akhir: return
+    c, sudut = had[k]; q0 = R.uniform(0, tau); a = e.cross(V((1, 0, 0)) if abs(e.x) < .8 else V((0, 1, 0))).normalized(); z = e.cross(a)
+    for i in range(c):
+        q = q0 + i / c * tau + R.uniform(-.25, .25); s = sudut * R.uniform(.8, 1.2); fraktal(m, R, T[-1] - e * r * .3, (e * cos(s) + (a * cos(q) + z * sin(q)) * sin(s)).normalized(), l * R.uniform(.66, .8), r * .62, had, warna, hujung, k + 1)
+def rimbun(m, R, hujung, tengah, tinggi, banyak, saiz, gepeng=1):
+    b = bmesh.new(); uv = b.loops.layers.uv.new('UVMap')
+    for p, e in hujung:
+        for i in range(banyak):
+            luar = (p - tengah).normalized(); d = (luar * .7 + e * .35 + V((R.gauss(0, .65), R.gauss(0, .65), R.gauss(.12, .5)))).normalized(); s = d.cross(V((R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, 1)))).normalized(); l = saiz * R.uniform(.8, 1.2); kad(b, uv, p + V((R.gauss(0, .1), R.gauss(0, .1), R.gauss(0, .08))) - d * l * .25, d, s, l, l * .82, 0)
+    lo, hi = tinggi; e = m.tambah('dedaun_w', b, lambda co, n: (lambda k: (k, k, k * .95))(campur(.6, 1.15, max(0, min(1, (co.z - lo) / (hi - lo)))) * campur(.72, 1.08, min(1, (co - tengah).length / 1.25))), licin='biar')
+    e.normals_split_custom_set_from_vertices([(v.co - tengah + V((0, 0, .35))).normalized() for v in e.vertices])
 def zaitun():
-    m = Model('zaitun'); R = random.Random(5); pt = lambda T: tiub(T, lambda t: .25 * (1 - t) ** .8 + .06, 8)
-    b = tiub([(0, 0, -.05), (.03, .02, .2), (.1, -.02, .7), (.02, .05, 1.15), (.06, 0, 1.6)], lambda t: .3 * (1 - t) ** 1.6 + .15, 10)
-    for v in b.verts: q = math.atan2(v.co.y, v.co.x) + v.co.z * 1.6; k = 1 + .16 * sin(q * 4); v.co.x *= k; v.co.y *= k
-    m.tambah('kayu', b, lin(0x8a7564), halus=1)
-    P = [V((0, 0, 2.85))]
-    for i in range(7): q = i * 2.39996; r = R.uniform(.68, .98); P.append(V((cos(q) * r, sin(q) * r, 2.2 + R.uniform(-.15, .5))))
-    for p in P[1:6]: m.tambah('kayu', tiub([(.05, 0, 1.35), V((.05, 0, 1.6)).lerp(p, .5) + V((0, 0, -.1)), p], lambda t: .1 * (1 - t) + .02, 5), lin(0x7c6858))
-    tengah = V((0, 0, 2.2))
-    terang = lambda co, n: (lambda k: (k, k, k * .96))(campur(.55, 1.18, max(0, min(1, (co.z - 1.5) / 1.8))))
-    for p in P:
-        o = bmesh.new(); bmesh.ops.create_icosphere(o, subdivisions=2, radius=R.uniform(.56, .7))
-        for v in o.verts: v.co *= 1 + .28 * noise.noise(v.co * 3.1 + p * 7); v.co.z *= .84
-        o.transform(Matrix.Translation(p)); m.tambah('daun_w', o, lambda co, n: tuple(x * .72 for x in terang(co, n)))
-    # Daun lepas menghadap keluar supaya garis luar pokok berbulu, bukan bulat
-    b = bmesh.new()
-    for i in range(1150):
-        p = P[i % len(P)]; d = V((R.gauss(0, 1), R.gauss(0, 1), R.gauss(.15, 1))).normalized(); c = p + V((d.x, d.y, d.z * .84)) * R.uniform(.56, .76)
-        if (c - V((0, 0, 1.5))).z < 0: continue
-        a = (d * .55 + V((R.gauss(0, .6), R.gauss(0, .6), R.gauss(.1, .6)))).normalized(); s = a.cross(d).normalized() * .068; l = R.uniform(.24, .36); X = (c - a * l * .4, c - s, c + a * l * .6, c + s); b.faces.new([b.verts.new(x) for x in (X if (X[1] - X[0]).cross(X[2] - X[0]).dot(d) > 0 else X[::-1])])
-    e = m.tambah('daun_w', b, terang, licin='biar'); e.normals_split_custom_set_from_vertices([(v.co - tengah).normalized() for v in e.vertices])
-    return m.siap(jauh=.8, kuat=.55)
+    m = Model('zaitun'); R = random.Random(5); H = []; fraktal(m, R, V((0, 0, -.05)), V((.06, 0, 1)).normalized(), 1.2, .2, [(3, .72), (3, .62), (2, .55)], lin(0x8a7564), H)
+    rimbun(m, R, H, V((0, 0, 2.15)), (1.5, 3.2), 7, .62); return m.siap(sinar=40, jauh=.7, kuat=.5)
+def ek():
+    m = Model('ek'); R = random.Random(21); H = []; fraktal(m, R, V((0, 0, -.05)), V((0, .03, 1)).normalized(), 1.35, .17, [(4, .7), (3, .6), (2, .5)], lin(0x6a5546), H)
+    rimbun(m, R, H, V((0, 0, 2.4)), (1.5, 3.7), 6, .7); return m.siap(sinar=40, jauh=.7, kuat=.5)
+def pain():
+    m = Model('pain'); R = random.Random(8); m.tambah('kayu', tiub([(0, 0, z) for z in (-.05, .4, 1.5, 3, 4.6, 5.5)], lambda t: .19 * (1 - t) + .015, 7), lin(0x5f4636)); b = bmesh.new(); uv = b.loops.layers.uv.new('UVMap'); n = 13
+    for i in range(n):
+        t = i / (n - 1); z = campur(.95, 5.2, t ** .92); L = campur(1.62, .34, t); c = 9 if t < .5 else 7 if t < .85 else 5
+        for k in range(c):
+            q = k / c * tau + i * 1.1 + R.uniform(-.2, .2); d = V((cos(q), sin(q), campur(-.42, .35, t) + R.uniform(-.1, .1))).normalized(); s = d.cross(V((0, 0, 1))).normalized(); g = R.uniform(-.35, .35); s = (s * cos(g) + d.cross(s) * sin(g)).normalized(); l = L * R.uniform(.88, 1.1); kad(b, uv, V((0, 0, z)) + d * .04, d, s, l, l * .72, 1)
+    kad(b, uv, V((0, 0, 5)), V((0, 0, 1)), V((1, 0, 0)), .75, .3, 1); kad(b, uv, V((0, 0, 5)), V((0, 0, 1)), V((0, 1, 0)), .75, .3, 1)
+    e = m.tambah('dedaun_w', b, lambda co, n: (lambda k: (k, k, k))(campur(.5, 1.12, min(1, math.hypot(co.x, co.y) / (1.65 * max(.15, 1 - co.z / 6.4)))) * campur(.85, 1.1, co.z / 5.5)), licin='biar')
+    e.normals_split_custom_set_from_vertices([V((v.co.x, v.co.y, .55)).normalized() for v in e.vertices]); return m.siap(sinar=32, jauh=.6, kuat=.4)
 
 # ---- Tanglung enam segi berkubah ----
 def tanglung():
@@ -183,12 +200,12 @@ def tembikar():
     for z in (.45, .57): m.tambah('plaster_w', tiub([((.332 if z < .5 else .285) * cos(k / 24 * tau), (.332 if z < .5 else .285) * sin(k / 24 * tau), z) for k in range(25)], .012, 4), (1.15, 1.15, 1.15))
     return m.siap(jauh=.35, kuat=.7, lantai=True)
 
-obs = [kapal(), kurma(), zaitun(), tanglung(), tembikar()]
+obs = [kapal(), kurma(), zaitun(), ek(), pain(), tanglung(), tembikar()]
 for o in obs: o.location = (0, 0, 0)
 bpy.ops.object.select_all(action='SELECT')
-bpy.ops.export_scene.gltf(filepath=os.path.join(SINI, 'model.glb'), export_format='GLB', export_yup=True, export_texcoords=False, export_vertex_color='ACTIVE', export_active_vertex_color_when_no_material=True, export_animations=False, export_materials='EXPORT', use_selection=True)
+bpy.ops.export_scene.gltf(filepath=os.path.join(SINI, 'model.glb'), export_format='GLB', export_yup=True, export_texcoords=True, export_vertex_color='ACTIVE', export_active_vertex_color_when_no_material=True, export_animations=False, export_materials='EXPORT', use_selection=True)
 # Fail untuk disunting: model disusun sebelah-menyebelah, warna bucu dipaparkan
-for o, x in zip(obs, (0, 9, 15, 19, 21)): o.location.x = x
+for o, x in zip(obs, (0, 9, 15, 20, 25, 29, 31)): o.location.x = x
 for mt in bpy.data.materials:
     mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes.get('Principled BSDF')
     if bs: a = nt.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'Warna'; nt.links.new(a.outputs[0], bs.inputs['Base Color'])
