@@ -1,5 +1,29 @@
 /* Kamus tambahan: Melayu ~ English ~ العربية, satu baris satu teks */
 `
+Level {0} ~ Level {0} ~ المستوى {0}
+Susun ~ Arrange ~ رتّب
+Seimbangkan ~ Balance ~ وازن
+Kelaskan idrak ~ Classify the idrak ~ صنّف الإدراك
+Gunting ~ Cut ~ اقطع
+Bina soalan untuk jawapan ~ Build a question for the answer ~ كوّن سؤالًا للجواب
+Siapa memikul hukum ~ Who carries the judgement ~ من الذي يحمل الحكم
+Takrifkan {0} ~ Define {0} ~ عرّف {0}
+Adili ~ Judge ~ احكم على
+Bongkar qadiyyah ~ Take apart the proposition ~ حلّل القضية
+Uji ikatan ~ Test the bond ~ اختبر الرابط
+Naqid bagi ~ Contradictory of ~ نقيض
+'Aks bagi ~ Converse of ~ عكس
+Buktikan ~ Prove ~ برهن على
+Lihat sijil saya ~ View my certificate ~ عرض شهادتي
+Sijil ~ Certificate ~ الشهادة
+Sijil anda ~ Your certificate ~ شهادتك
+Bahasa sijil ~ Certificate language ~ لغة الشهادة
+Tahniah! Sijil anda sudah sedia. ~ Congratulations! Your certificate is ready. ~ تهانينا! شهادتك جاهزة.
+Kukuhkan semua {0} level untuk menerima sijil. Kini {1} daripada {0}. ~ Master all {0} levels to earn your certificate. Now {1} of {0}. ~ أتقن المستويات كلها، وعددها {0}، لتحصل على الشهادة. أتقنت حتى الآن {1} من {0}.
+Simpan gambar ~ Save image ~ حفظ الصورة
+Cetak atau simpan PDF ~ Print or save as PDF ~ طباعة أو حفظ PDF
+Sijil disimpan. ~ Certificate saved. ~ حُفظت الشهادة.
+Sijil tidak dapat dilukis. Cuba muat semula halaman. ~ The certificate could not be drawn. Try reloading the page. ~ تعذّر رسم الشهادة. أعد تحميل الصفحة.
 Tarik ke bawah ~ Pull down ~ اسحب إلى الأسفل
 Keluar dan berjalan ke tajuk seterusnya ~ Go outside and walk to the next topic ~ اخرج وامشِ إلى الموضوع التالي
 Keluar ke jalan kota ~ Go outside ~ اخرج إلى الشارع

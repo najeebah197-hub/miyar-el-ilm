@@ -115,6 +115,16 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 
 **Cahaya dan bahan dunia 3D.** Air dan jalan berbatu memantulkan bangunan, lampu dan tingkap bersinar pada waktu senja dan malam, cahaya matahari kelihatan menembusi gerbang, dan rumput bergerak ditiup angin. Dalam mod Automatik, kesan ini dikurangkan sendiri jika peranti perlahan. Pilih **HD** untuk kesan penuh atau **Laju** untuk telefon lama (Tetapan > Kualiti gambar 3D).
 
+**Berjalan dengan lancar.** Orang yang jauh dilukis dengan bentuk yang lebih ringkas, dan semua bahan dimuat semasa skrin memuat. Dalam mod Automatik, kualiti turun sedikit demi sedikit pada peranti yang perlahan dan tahap itu diingati.
+
+## Sijil
+
+- Sijil terbuka sendiri apabila pelajar **mengukuhkan semua level**. Butang **Lihat sijil saya** ada pada halaman akhir level terakhir, dalam dunia 3D dan dalam **Kemajuan**.
+- Pelajar memilih bahasa sijil (Melayu, Inggeris atau Arab), kemudian **Simpan gambar** atau **Cetak atau simpan PDF** (A4 melintang).
+- Sijil memaparkan nama, kelas, jumlah level, peratus kefahaman, bintang dan tarikh. Garisan **Guru Mantiq** dibiarkan kosong untuk tandatangan anda.
+- Sijil yang sudah diperoleh kekal walaupun anda menambah tajuk kemudian. **Mula semula dari awal** akan memadamnya.
+- Nama level dalam bahasa Melayu dan Inggeris berada di bahagian atas `js/sijil.js`, satu baris setiap level.
+
 ## Jawapan yang disimpan dan mula semula
 
 - Jika halaman dimuat semula atau tertutup, pelajar kembali ke soalan yang sama dengan kepingan yang sudah disusun, cubaan yang sudah dibuat, dan kiraan yang sama. Tempatnya di kota juga disimpan.

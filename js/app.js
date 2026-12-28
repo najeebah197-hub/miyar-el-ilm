@@ -22,7 +22,7 @@ const App = {
   },
   tugas(t) {
     const s = [];
-    (t.ingat || []).forEach(x => s.push({ aras: 1, jenis: 'ingat', label: x.ayat.replace(/\[[^\]]*\]/g, '____'), d: x }));
+    const garis = y => y.replace(/\[[^\]]*\]/g, '____'); (t.ingat || []).forEach(x => { const label = garis(x.ayat), k = BAHASA.kamus.get(x.ayat); if (k && !BAHASA.kamus.has(label)) BAHASA.kamus.set(label, k.map(garis)); s.push({ aras: 1, jenis: 'ingat', label, d: x }); });
     let r = []; try { r = Game[t.game].bina(t.t); } catch (e) { console.error(e); }
     r.forEach(x => s.push({ aras: x.aras, jenis: 'game', label: x.label, d: x }));
     (t.soalan || []).forEach(x => s.push({ aras: +x.aras || 2, jenis: 'soalan', label: x.soalan, d: Soalan.lengkap(x, t.soalan, 'skema') }));
@@ -39,6 +39,7 @@ const App = {
     if (h === 'ulasan') return this.ulasan();
     if (h === 'folder') return Ulang.folder();
     if (h === 'kemajuan') return Maju.papar();
+    if (h === 'sijil') return Sijil.papar();
     if (h.startsWith('sambung/')) return Maju.sambung(h.slice(8));
     if (h.startsWith('ulangkaji')) return Ulang.mula(h.split('/').slice(1));
     const [id, aras] = h.split('/'), t = this.topik.find(x => x.id === id && x.aktif !== false);
@@ -71,7 +72,7 @@ const App = {
   },
   tangga(t) {
     const l = this.lampu(t), seterus = l.find(x => x.siap < x.n);
-    this.el().innerHTML = `<div class="kertas"><a class="balik" href="#">${L('Kembali ke kota')}</a><header class="kepala"><div><h1 lang="ar" class="ar">${U.esc(t.tajuk)}</h1><p class="lead">${U.t(L(t.ms))}</p></div><div class="pop-kecil">${Bengkel.gambar(t)}</div></header>
+    this.el().innerHTML = `<div class="kertas"><a class="balik" href="#">${L('Kembali ke kota')}</a><header class="kepala"><div><h1 lang="ar" class="ar">${U.esc(t.tajuk)}</h1>${Nama.level(t)}<p class="lead">${U.t(L(t.ms))}</p></div><div class="pop-kecil">${Bengkel.gambar(t)}</div></header>
       <div class="dua"><div><h2>${L('Enam aras pemikiran')}</h2><ol class="tangga">${l.filter(x => x.n).map(x => `<li><a href="#${encodeURIComponent(t.id)}/${x.a}" class="${x.siap === x.n ? 'on' : ''}"><i class="mentol"></i><span><b>${namaAras(x.a)}${BAHASA.kini === 'ar' ? '' : ` <bdi lang="ar" class="ar">${ARAS[x.a][1]}</bdi>`}</b><small>${L(ARAS[x.a][2])}</small></span><em>${x.siap}/${x.n}</em></a></li>`).join('')}</ol>${this.jalurKukuh(t)}</div>
       <aside class="nota"><h2>${L(Game[t.game].nama)}</h2><p>${U.t(L(Game[t.game].cara))}</p><h3>${L('Nota ringkas')}</h3><p>${U.t(L(t.nota))}</p><p class="pautan-nota">${t.gerak?.length ? `<a href="#${encodeURIComponent(t.id)}/buku">${L('Buku pop-up')}</a>` : ''}<a href="#ulangkaji/kad/${encodeURIComponent(t.id)}">${L('Kad ulang kaji')}</a>${Ulang.pdf(t.folder)}</p><a class="utama" href="#${encodeURIComponent(t.id)}/${seterus?.a || 1}">${L(!seterus ? 'Main semula' : l.some(x => x.siap) ? 'Sambung' : 'Mula')}</a></aside></div>${Rantau.html(t)}</div>`;
   },
@@ -152,8 +153,8 @@ const App = {
     const l = this.lampu(t), n = l.find(x => x.siap < x.n), id = encodeURIComponent(t.id), k = Maju.keadaan().find(x => x.t.id === t.id);
     if (!n && k) {
       const v = k.v, d = Maju.urut()[k.i + 1], raya = k.kukuh && Maju.baru === t.id; Maju.baru = null;
-      this.el().innerHTML = k.kukuh ? `<div class="kertas tamat"><div id="ry" class="ry">${raya && !Bengkel.diam() ? '' : `<div class="pop-kecil besar">${Bengkel.gambar(t)}</div>`}</div><h1>${L('Tajuk ini sudah kukuh')}</h1><p class="lead">${L('Kefahaman anda {0}%.', v.pct ?? 100)} ${d ? `${L('Tajuk seterusnya kini terbuka:')} <bdi class="ar" lang="ar">${U.esc(d.tajuk)}</bdi>` : L('Anda telah melengkapkan semua tajuk.')}</p><p class="kecil" id="st"></p><div class="hero-aksi"><a class="utama" id="klr-rumah" href="#">${L(d ? Jelajah.guna() ? 'Keluar dan berjalan ke tajuk seterusnya' : 'Keluar ke jalan kota' : 'Keluar')}</a>${v.lemah.length ? `<a class="sepi" href="#${id}/kukuh">${L('Kukuhkan semula')}</a>` : ''}<a class="sepi" href="#kemajuan">${L('Lihat kemajuan')}</a></div></div>`
-        : `<div class="kertas tamat belum-kukuh"><h1>${L('Hampir kukuh')}</h1><div class="tolok" role="img" aria-label="${v.pct}%"><i style="--w:${v.pct}%"></i><b style="inset-inline-start:${Maju.tetap.had}%">${Maju.tetap.had}%</b></div><p class="lead">${Maju.perlu(v)} ${L('Teliti semula {0} soalan yang mengelirukan, kemudian tajuk seterusnya akan terbuka.', v.lemah.length)}</p><ul class="lemah-s">${v.lemah.slice(0, 5).map(y => `<li>${U.t(L(y.label))}</li>`).join('')}</ul><p class="kecil" id="st"></p><div class="hero-aksi"><a class="utama" href="#${id}/kukuh">${L('Kukuhkan semula')}</a>${t.gerak?.length ? `<a class="sepi" href="#${id}/buku">${L('Tonton semula buku pop-up')}</a>` : ''}<a class="sepi" href="#ulangkaji/kad/${id}">${L('Kad ulang kaji')}</a></div></div>`;
+      this.el().innerHTML = k.kukuh ? `<div class="kertas tamat"><div id="ry" class="ry">${raya && !Bengkel.diam() ? '' : `<div class="pop-kecil besar">${Bengkel.gambar(t)}</div>`}</div><h1>${L('Tajuk ini sudah kukuh')}</h1><p class="lead">${L('Kefahaman anda {0}%.', v.pct ?? 100)} ${d ? `${L('Tajuk seterusnya kini terbuka:')} <bdi class="ar" lang="ar">${U.esc(d.tajuk)}</bdi>${Nama.level(d)}` : L('Anda telah melengkapkan semua tajuk.')}</p><p class="kecil" id="st"></p><div class="hero-aksi">${d ? '' : Sijil.butang()}<a class="${!d && Sijil.data() ? 'sepi' : 'utama'}" id="klr-rumah" href="#">${L(d ? Jelajah.guna() ? 'Keluar dan berjalan ke tajuk seterusnya' : 'Keluar ke jalan kota' : 'Keluar')}</a>${v.lemah.length ? `<a class="sepi" href="#${id}/kukuh">${L('Kukuhkan semula')}</a>` : ''}<a class="sepi" href="#kemajuan">${L('Lihat kemajuan')}</a></div></div>`
+        : `<div class="kertas tamat belum-kukuh"><h1>${L('Hampir kukuh')}</h1><div class="tolok" role="img" aria-label="${v.pct}%"><i style="--w:${v.pct}%"></i><b style="inset-inline-start:${Maju.tetap.had}%">${Maju.tetap.had}%</b></div><p class="lead">${Maju.perlu(v)} ${L('Teliti semula {0} soalan yang mengelirukan, kemudian tajuk seterusnya akan terbuka.', v.lemah.length)}</p><ul class="lemah-s">${v.lemah.slice(0, 5).map(y => `<li>${U.t(Nama.tugas(y.label))}</li>`).join('')}</ul><p class="kecil" id="st"></p><div class="hero-aksi"><a class="utama" href="#${id}/kukuh">${L('Kukuhkan semula')}</a>${t.gerak?.length ? `<a class="sepi" href="#${id}/buku">${L('Tonton semula buku pop-up')}</a>` : ''}<a class="sepi" href="#ulangkaji/kad/${id}">${L('Kad ulang kaji')}</a></div></div>`;
       const kl = U.$('#klr-rumah'); if (kl) kl.onclick = () => { Jelajah.sasar = t.id; };
       if (raya && !Bengkel.diam()) Buku.raya(U.$('#ry'), t, d);
       return this.status();
@@ -168,7 +169,7 @@ const App = {
     d.returnValue = ''; if (!d.open) d.showModal(); d.onclose = () => { d.onclose = null; if (d.returnValue === 'ya') this.kosongkan(); };
   },
   kosongkan() {
-    const p = this.pemain; ['siap', 'skor', 'kukuh', 'lemah', 'sesi', 'draf', 'tempat', 'runut', 'lencana', 'kad'].forEach(k => Simpan.buang(`${k}_${p.sid}`)); Simpan.buang('buku'); Simpan.buang('bukuHal');
+    const p = this.pemain; ['siap', 'skor', 'kukuh', 'lemah', 'sesi', 'draf', 'tempat', 'runut', 'lencana', 'kad', 'sijil', 'sijilRaya'].forEach(k => Simpan.buang(`${k}_${p.sid}`)); Simpan.buang('buku'); Simpan.buang('bukuHal');
     API.rekod({ id: U.id(), sid: p.sid, nama: p.nama, kelas: p.kelas, topikId: '_mula', topik: 'Mula semula', aras: 1, tugas: 'Pelajar memulakan semula dari awal', jawapan: '', betul: 'Semak', cubaan: 1, alasan: '', saat: 0 });
     Draf.kini = null; Jelajah.lupa(); Bengkel.dibuka = false; U.toast(L('Kemajuan dikosongkan. Selamat bermula semula.')); location.hash.length > 1 ? location.hash = '' : this.laluan();
   },
