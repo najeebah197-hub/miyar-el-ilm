@@ -121,7 +121,7 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 
 - Sijil terbuka sendiri apabila pelajar **mengukuhkan semua level**. Butang **Lihat sijil saya** ada pada halaman akhir level terakhir, dalam dunia 3D dan dalam **Kemajuan**.
 - Pelajar memilih bahasa sijil (Melayu, Inggeris atau Arab), kemudian **Simpan gambar** atau **Cetak atau simpan PDF** (A4 melintang).
-- Sijil memaparkan nama, kelas, jumlah level, peratus kefahaman, bintang dan tarikh. Garisan **Guru Mantiq** dibiarkan kosong untuk tandatangan anda.
+- Sijil memaparkan nama, kelas, jumlah level, peratus kefahaman, bintang dan tarikh. Nama guru dicetak di bawah garisan **Guru Mantiq**; ruang di atas garisan dibiarkan kosong untuk tandatangan. Tukar nama itu pada `GURU` dalam `js/config.js`.
 - Sijil yang sudah diperoleh kekal walaupun anda menambah tajuk kemudian. **Mula semula dari awal** akan memadamnya.
 - Nama level dalam bahasa Melayu dan Inggeris berada di bahagian atas `js/sijil.js`, satu baris setiap level.
 
