@@ -16,8 +16,9 @@ const Maju = {
     App.topik.forEach(t => this.tugas(t).forEach(x => { if (siap[x.kunci]) s[this.k(x)] = !this.auto(x) ? null : lemah[x.kunci] ? .5 : 1; }));
     if (this.sid) Simpan.tulis('skor_' + this.sid, s); return s;
   },
-  nilai(t, s = this.skor()) {
-    const g = this.tugas(t), a = g.filter(this.auto), ada = x => this.k(x) in s, v = x => +s[this.k(x)] || 0, j = a.filter(ada), jum = l => l.reduce((n, x) => n + v(x), 0), siap = g.filter(ada).length;
+  // `pada`: masa rekod (1 jika rekod tidak membawa masa). Soalan yang ditambah kemudian (sejak) tidak dituntut daripada pelajar yang sudah menyiapkan level sebelum itu.
+  nilai(t, s = this.skor(), pada = null) {
+    const g = this.tugas(t).filter(x => !pada || !x.d.sejak || !(new Date(pada) < new Date(x.d.sejak)) || this.k(x) in s), a = g.filter(this.auto), ada = x => this.k(x) in s, v = x => +s[this.k(x)] || 0, j = a.filter(ada), jum = l => l.reduce((n, x) => n + v(x), 0), siap = g.filter(ada).length;
     return { n: g.length, siap, pct: j.length ? Math.round(jum(j) / j.length * 100) : null, kukuh: g.length > 0 && siap === g.length && (!a.length || jum(a) / a.length * 100 >= this.tetap.had - .001), lemah: j.filter(x => v(x) < 1).sort((x, y) => v(x) - v(y)),
       aras: [1, 2, 3, 4, 5, 6].map(l => { const q = g.filter(x => x.aras === l), b = q.filter(this.auto), c = b.filter(ada); return { a: l, n: q.length, siap: q.filter(ada).length, pct: c.length ? Math.round(jum(c) / c.length * 100) : null, auto: b.length }; }) };
   },
@@ -37,7 +38,7 @@ const Maju = {
   // Main semula rekod mengikut masa: digunakan oleh bilik guru dan sambungan peranti
   ulang(rekod) {
     const s = {}, k = {}, cub = {}, T = new Map(App.topik.map(t => [t.id, t]));
-    rekod.forEach(r => { if (r.topikId === '_mula') { for (const o of [s, k, cub]) for (const x in o) delete o[x]; return; } const q = this.kunciRekod(r), t = T.get(r.topikId); s[q] = this.mata(r); cub[q] = (cub[q] || 0) + 1; if (t && !k[r.topikId] && this.nilai(t, s).kukuh) k[r.topikId] = 1; });
+    rekod.forEach(r => { if (r.topikId === '_mula') { for (const o of [s, k, cub]) for (const x in o) delete o[x]; return; } const q = this.kunciRekod(r), t = T.get(r.topikId); s[q] = this.mata(r); cub[q] = (cub[q] || 0) + 1; if (t && !k[r.topikId] && this.nilai(t, s, r.masa || 1).kukuh) k[r.topikId] = 1; });
     return { s, k, cub };
   },
   async muat() { try { const b = await API.tetapan(), d = JSON.stringify(this.tetap); Simpan.tulis('kelasTetap', b || {}); return d !== JSON.stringify(this.tetap); } catch (e) { return false; } },
