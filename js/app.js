@@ -110,7 +110,7 @@ const App = {
         // Jawapan disimpan sebaik sahaja selesai, supaya tidak hilang jika halaman ditutup
         if (!this.pratonton) { simpan(betul, false); Ganjaran.catat(tepat); } const r = tepat ? Ganjaran.runut.kini || awal : 0;
         M.className = 'maklum ' + (betul === 'Tidak' ? 'salah' : 'betul');
-        M.innerHTML = `<div class="tindak ${betul === 'Tidak' ? 'fikir-w' : 'ria'}"><img src="${Watak.src()}" alt="" width="92" height="92"><div><h3>${L(betul === 'Tidak' ? 'Tak mengapa. Lihat sebabnya, kemudian cuba lagi nanti.' : salah ? 'Bagus! Betul selepas anda menyemak semula.' : ['Hebat! Tepat pada cubaan pertama.', 'Tepat sekali! Fikiran anda tajam.', 'Cemerlang! Terus melangkah.'][i % 3])}</h3><p class="bintang-d" role="img" aria-label="${L('{0} bintang', n)}">${[1, 2, 3].map(q => `<i class="${q <= n ? 'on' : ''}">${Ikon.bintang}</i>`).join('')}${r > 1 ? `<span class="cip api">${Ikon.api}<b>${L('{0} tepat berturut-turut', r)}</b></span>` : ''}</p></div></div>${isi}<button type="button" class="utama" id="terus">${L(i + 1 < q.length ? 'Seterusnya' : 'Selesai')}</button>`;
+        M.innerHTML = `<div class="tindak ${betul === 'Tidak' ? 'fikir-w' : 'ria'}"><img src="${betul === 'Tidak' ? Tokoh.muka(t, 'terang') : Watak.src()}" alt="" width="92" height="92"><div><h3>${L(betul === 'Tidak' ? 'Tak mengapa. Lihat sebabnya, kemudian cuba lagi nanti.' : salah ? 'Bagus! Betul selepas anda menyemak semula.' : ['Hebat! Tepat pada cubaan pertama.', 'Tepat sekali! Fikiran anda tajam.', 'Cemerlang! Terus melangkah.'][i % 3])}</h3><p class="bintang-d" role="img" aria-label="${L('{0} bintang', n)}">${[1, 2, 3].map(q => `<i class="${q <= n ? 'on' : ''}">${Ikon.bintang}</i>`).join('')}${r > 1 ? `<span class="cip api">${Ikon.api}<b>${L('{0} tepat berturut-turut', r)}</b></span>` : ''}</p></div></div>${isi}<button type="button" class="utama" id="terus">${L(i + 1 < q.length ? 'Seterusnya' : 'Selesai')}</button>`;
         U.$('#terus').onclick = () => { i++; papar(); };
         if (!this.pratonton) { const e = U.$('.bar [data-bintang]'); Ganjaran.terbang(n); setTimeout(() => { if (e?.isConnected) e.textContent = Ganjaran.bintang(); }, Bengkel.diam() ? 0 : 1000); }
         M.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -124,7 +124,7 @@ const App = {
           if (ok) return akhir('Ya', sebab);
           const kunci = () => akhir('Tidak', `<p><b>${x.jenis === 'ingat' ? '' : x.jenis === 'game' ? U.t(Game[t.game].kunci(x.d)) : this.tKunci(Soalan.kunci(x))}</b></p>` + (sebab || `<p>${U.t(L(x.d.ayat || '').replace(/[\[\]]/g, ''))}</p>`));
           salah++; if (!diam) this.bunyi(false); if (habis) return setTimeout(() => M.isConnected && kunci(), Bengkel.diam() ? 0 : 500); M.className = 'maklum fikir';
-          M.innerHTML = `<div class="tindak fikir-w"><img src="${Watak.src()}" alt="" width="76" height="76"><div><h3>${L('Fikir semula')}</h3><p>${U.t(mesej)}</p></div></div>${salah >= 3 ? `<button type="button" class="sepi gelap" id="tunjuk">${L('Tunjukkan penerangan')}</button>` : ''}`;
+          M.innerHTML = `<div class="tindak fikir-w"><img src="${Tokoh.muka(t, 'ragu')}" alt="" width="76" height="76"><div><h3>${L('Fikir semula')}</h3><p>${U.t(mesej)}</p></div></div>${salah >= 3 ? `<button type="button" class="sepi gelap" id="tunjuk">${L('Tunjukkan penerangan')}</button>` : ''}`;
           const b = U.$('#tunjuk'); if (b) b.onclick = kunci;
           setTimeout(() => M.isConnected && M.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), diam ? 1900 : 0);
         },
