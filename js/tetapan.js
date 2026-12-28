@@ -21,17 +21,22 @@ const FON_ARAB = { 'Noto Naskh Arabic': 'Naskh', 'Amiri': 'Amiri', 'Scheherazade
 const FON_TEKS = { 'Literata': 'Literata', 'Readex Pro': 'Readex Pro', 'Atkinson Hyperlegible': 'Atkinson Hyperlegible' };
 const Tetapan = {
   asal: { bahasa: 'ms', mod: 'siang', arab: 'Noto Naskh Arabic', teks: 'Literata', saiz: '1.0', mutu: 'auto' },
-  get v() { return { ...this.asal, ...Simpan.baca('tetapan', {}) }; },
+  get v() { return { ...this.asal, ...Simpan.baca('tetapan', {}), mod: this.pilihMod || this.modJam() }; },
+  /* Siang, senja dan malam mengikut jam peranti, iaitu waktu tempatan pemain. Pilihan sendiri kekal sepanjang lawatan ini sahaja. */
+  modJam(t = new Date()) { const m = t.getHours() * 60 + t.getMinutes(); return m >= 450 && m < 1110 ? 'siang' : m >= 390 && m < 1185 ? 'senja' : 'malam'; },
+  get pilihMod() { try { const m = sessionStorage.mantiq_mod; return /^(siang|senja|malam)$/.test(m) ? m : ''; } catch { return this._mod || ''; } },
+  set pilihMod(m) { this._mod = m; try { m ? sessionStorage.mantiq_mod = m : delete sessionStorage.mantiq_mod; } catch { } },
+  jam() { const semak = () => { if (document.documentElement.dataset.mod !== this.v.mod) this.guna(); }; setInterval(semak, 30000); document.addEventListener('visibilitychange', () => document.hidden || semak()); addEventListener('pageshow', semak); },
   guna() {
     const v = this.v, h = document.documentElement; BAHASA.kini = v.bahasa;
     h.dataset.mod = v.mod; U.$$('[data-gb]').forEach(e => { const u = gbr(`img/${e.dataset.gb}-${v.mod}.webp`), k = e.tagName === 'image' ? 'href' : 'src'; if (e.getAttribute(k) !== u) e.setAttribute(k, u); }); h.style.setProperty('--fon-ar', `"${v.arab}"`); h.style.setProperty('--fon-teks', `"${v.teks}"`); h.style.fontSize = 100 * v.saiz + '%';
     this.arah(location.hash === '#guru');
     U.$('#t-nama').textContent = v.bahasa === 'ar' ? APP_CONFIG.NAMA_ARAB : APP_CONFIG.NAMA; for (const [k, i, n] of [['guru', 'guru', 'Bilik guru'], ['maju', 'maju', 'Kemajuan'], ['folder', 'folder', 'Folder'], ['ulang', 'ulang', 'Ulang kaji'], ['tetapan', 'tetapan', 'Tetapan']]) U.$('#t-' + k).innerHTML = `${Ikon[i]}<span>${L(n)}</span>`; if (Jelajah.siap) { Jelajah.masa(); Jelajah.mutu(); }
-    U.$$('#mod button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.m === v.mod); b.lastElementChild.textContent = L(b.dataset.n); });
+    U.$$('#mod button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.m === (this.pilihMod || 'auto')); b.classList.toggle('kini', !this.pilihMod && b.dataset.m === v.mod); b.lastElementChild.textContent = L(b.dataset.n); b.title = L(b.dataset.m === 'auto' ? 'Ikut waktu tempat anda' : b.dataset.n); b.setAttribute('aria-label', b.title); });
   },
   // Bilik guru sentiasa dalam bahasa Melayu
   arah(guru) { const h = document.documentElement, b = guru ? 'ms' : BAHASA.kini; h.lang = b; h.dir = b === 'ar' ? 'rtl' : 'ltr'; },
-  ubah(k, x) { Simpan.tulis('tetapan', { ...this.v, [k]: x }); this.guna(); },
+  ubah(k, x) { if (k === 'mod') this.pilihMod = x === 'auto' ? '' : x; else Simpan.tulis('tetapan', { ...this.v, [k]: x }); this.guna(); },
   buka() {
     const d = U.$('#dlg'), v = this.v, dulu = v.bahasa;
     const set = (k, nama, o, gaya) => `<fieldset class="set"><legend>${nama}</legend><div class="pilihan">${Object.entries(o).map(([x, l]) => `<button type="button" data-k="${k}" data-x="${x}" aria-pressed="${v[k] === x}" ${gaya ? `style="font-family:'${x}'"` : ''}>${l}</button>`).join('')}</div></fieldset>`;

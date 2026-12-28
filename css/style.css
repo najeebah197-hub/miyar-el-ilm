@@ -413,3 +413,6 @@ body.di-jelajah:not(:has(.jl.bertajuk)) .atas nav span,.jl #jl-misi .jl-ik span{
 @media(pointer:coarse) and (max-height:560px) and (min-width:560px){.jl .jl-tepi{flex-direction:row;top:0;inset-inline-end:76px}.jl .jl-kompas{max-width:calc(100% - 310px)}}
 @media(max-width:760px),(pointer:coarse) and (max-height:560px){.jl:has(.jl-kad:not([hidden])) .jl-tepi{display:none}body.di-jelajah:has(.jl.bertajuk) #mod{display:flex}}
 @media(max-width:760px) and (max-height:480px){body.di-jelajah:has(.jl.bertajuk) #mod,.jl .jl-judul :is(h1,.jl-nama){display:none}body.di-jelajah .atas{flex-wrap:nowrap}body.di-jelajah .atas nav{width:auto}body.di-jelajah .atas nav span{display:none}body.di-jelajah .atas nav>*{width:42px;justify-content:center}.jl .jl-judul{bottom:14px}}
+
+/* Mod automatik: titik menandakan waktu semasa */
+#mod button{position:relative}#mod .kini::after{content:'';position:absolute;bottom:3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#ffd27a}

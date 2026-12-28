@@ -62,7 +62,7 @@ window.Rantau = {
 
   // ---- Pembinaan 3D ----
   async bina(k, J, langkah) {
-    const T = THREE, H = window.Seni3, B = window.Bina3, a = new H.Adun(), r = H.Rawak(k.length * 91 + 3), M = J.M, G = new T.Group(), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D = this.data[k], st = [], tamb = []; J.S.add(G); await langkah(.4);
+    const T = THREE, H = window.Seni3, B = window.Bina3, a = new H.Adun(), r = H.Rawak(k.length * 91 + 3), M = J.M, G = new T.Group(), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), D = this.data[k], st = [], tamb = []; G.userData.dunia = 1; J.S.add(G); await langkah(.4);
     const letak = (A, x, z, ry) => { A.R.position.set(x, 0, z); A.R.rotation.y = ry; G.add(A.R); return A; };
     const kapal = (a, w) => this.kapal(a, w);
     const zaitun = (a, x, z, s = 1, w = 0x7f9468, jenis = 'zaitun') => { if (Model3.m) { const q = r(0, 6.28), t = r(.85, 1.12); for (let i = 0; i < 34; i++) r(); Model3.letak(a, jenis, x, 0, z, { s, ry: q, w: new T.Color(w).multiplyScalar(t * 1.15) }); a.tegah(x, z, .6 * s, .6 * s, 1.5); return; } a.isi('kayu', new T.CylinderGeometry(.14 * s, .26 * s, 1.7 * s, 8), x, .85 * s, z, 0x8a7564, { rz: r(-.15, .15) }); for (let i = 0; i < 9; i++) { const q = i * 2.4, R = i ? r(.6, 1.15) * s : 0, g = new T.IcosahedronGeometry(r(.6, .95) * s, 2), P = g.attributes.position; for (let j = 0; j < P.count; j++) { const n = 1 + (H.hingar(P.getX(j) * 5 + 40, P.getY(j) * 5 + P.getZ(j) * 4 + 40, 97) - .5) * .5; P.setXYZ(j, P.getX(j) * n, P.getY(j) * n * .8, P.getZ(j) * n); } g.computeVertexNormals(); a.isi('daun', g, x + cos(q) * R, (2.3 + r(-.3, .6)) * s, z + sin(q) * R, new T.Color(w).multiplyScalar(r(.78, 1.15))); } a.tegah(x, z, .6 * s, .6 * s, 1.5); };

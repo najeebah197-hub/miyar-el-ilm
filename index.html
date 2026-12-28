@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="atas"><a href="#" id="t-nama"></a><div id="mod" role="group" aria-label="Mod">
-<button type="button" data-m="siang" data-n="Siang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span></span></button><button type="button" data-m="senja" data-n="Senja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16a6 6 0 0 1 12 0zM2 16h20M5 20h14M12 4v3M4 8l2 2m14-2-2 2"/></svg><span></span></button><button type="button" data-m="malam" data-n="Malam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/></svg><span></span></button></div>
+<button type="button" data-m="auto" data-n="Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.2"/></svg><span></span></button><button type="button" data-m="siang" data-n="Siang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span></span></button><button type="button" data-m="senja" data-n="Senja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16a6 6 0 0 1 12 0zM2 16h20M5 20h14M12 4v3M4 8l2 2m14-2-2 2"/></svg><span></span></button><button type="button" data-m="malam" data-n="Malam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/></svg><span></span></button></div>
 <nav><a href="#kemajuan" id="t-maju"></a><a href="#folder" id="t-folder"></a><a href="#ulangkaji" id="t-ulang"></a><button type="button" id="t-tetapan"></button><a href="#guru" id="t-guru"></a></nav></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
@@ -78,7 +78,7 @@ document.title = document.getElementById('t-nama').textContent = APP_CONFIG.NAMA
 document.getElementById('mod').onclick = e => { const b = e.target.closest('[data-m]'); if (b) Tetapan.ubah('mod', b.dataset.m); };
 document.getElementById('t-tetapan').onclick = () => Tetapan.buka();
 document.getElementById('dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
-Tetapan.guna(); App.mula();
+Tetapan.guna(); Tetapan.jam(); App.mula();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

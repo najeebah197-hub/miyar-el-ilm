@@ -128,10 +128,12 @@ window.Jelajah = {
     this.komposer();
   },
   // Pasang satu peta: kota ilmu atau salah satu rantau topik 1
-  tukarPeta(k) { this.kini = k; for (const [n, d] of Object.entries(this.D)) d.G.visible = n === k; Object.assign(this, this.D[k].medan); Sinar.tumpat(this); this._ak = null; this.misi = null; this.kedudukanMula(); },
+  // Dunia separuh siap daripada pembinaan yang dibatalkan dibuang, supaya tiada tempat atau orang yang bertindih
+  sapu() { const ada = new Set(Object.values(this.D).map(d => d.G)); for (const g of this.S.children.filter(g => g.userData.dunia && !ada.has(g))) { this.S.remove(g); g.traverse(o => o.geometry?.dispose()); } },
+  tukarPeta(k) { this.sapu(); this.kini = k; for (const [n, d] of Object.entries(this.D)) d.G.visible = n === k; Object.assign(this, this.D[k].medan); Sinar.tumpat(this); this._ak = null; this.misi = null; this.kedudukanMula(); },
   async binaKota(langkah) {
     /* Pelabuhan kota berada di sebelah kanan dataran, di hadapan dewan besar */
-    const T = THREE, M = this.M, s = new T.Group(), sentuh = this.sentuh; this.S.add(s); const r = S().Rawak(41), n = this.senarai.length - 1, baris = ceil(n / 2), kota = new (S().Adun)(); this.zD = MULA - baris * JARAK - 26;
+    const T = THREE, M = this.M, s = new T.Group(), sentuh = this.sentuh; s.userData.dunia = 1; this.S.add(s); const r = S().Rawak(41), n = this.senarai.length - 1, baris = ceil(n / 2), kota = new (S().Adun)(); this.zD = MULA - baris * JARAK - 26;
     // Tanah, jalan berturap dan gunung
     tanah(kota, this.zD / 2, [0xdcb892, 0xc79c86], [[250, 62, 0xb07a86, 3], [330, 100, 0x9a74a4, 8], [420, 128, 0x8a7ac0, 15]]);
     kota.kotak('lantai', 0, -.2, (this.zD + 6) / 2, 15.2, .23, 6 - this.zD, 0xd6b79c); for (const x of [-7.6, 7.6]) kota.kotak('batu', x, 0, (this.zD + 6) / 2, .4, .16, 6 - this.zD, 0xcdb6a4); kota.silinder('lantai', 0, -.2, this.zD + 13, 17, 17, .235, 0xcdb0a0, { n: 48 });
@@ -177,7 +179,7 @@ window.Jelajah = {
 void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(bawah,tengah,smoothstep(0.,.24,y));c=mix(c,atas,smoothstep(.16,.75,y));float mu=dot(v,sur),s=max(mu,0.),ud=1./(y+.15);c*=.9+.13*(1.+mu*mu)*.75;c+=wS*exp(-y*7.)*pow(s,3.)*.2;c+=wS*(.4224/pow(1.5776-1.52*s,1.5)*.022*min(ud,3.)+pow(s,60.)*.3);
 vec2 q=v.xz/(y+.12)*1.05+t*.006;vec2 w1=vec2(fb(q*.8+3.),fb(q*.8+11.));float a0=fb(q+w1*.9),a1=fb(q+w1*.9+normalize(sur.xz+1e-3)*.22),a=smoothstep(.5,.86,a0)*smoothstep(.03,.22,y),lt=clamp((a0-a1)*3.2+.5,0.,1.);c=mix(c,mix(mix(tengah,atas,.35),mix(wS,bawah,.45)*1.12,lt)+wS*pow(s,8.)*.25,a*.55);
 vec3 g=floor(v*170.);float st=step(.9972,h(g.xy+g.z*3.7))*smoothstep(.08,.35,y);c+=st*bintang*(.5+.5*sin(t*2.+h(g.yz)*30.));
-vec3 b=normalize(vec3(.34,.36,-.87));vec3 k=normalize(cross(b,vec3(0,1,0))),u=cross(k,b);vec2 w=vec2(dot(v,k),dot(v,u))/.034;float bl=(1.-smoothstep(.93,1.,length(w)))*smoothstep(.86,.95,length(w-vec2(-.42,.2)))*step(0.,dot(v,b));c+=vec3(1.,.95,.85)*bl*1.5+vec3(.5,.5,.7)*exp(-dot(w,w)*.13)*.14*step(0.,dot(v,b));gl_FragColor=vec4(c,1.);
+vec3 b=normalize(vec3(.34,.36,-.87));vec3 k=normalize(cross(b,vec3(0,1,0))),u=cross(k,b);vec2 w=vec2(dot(v,k),dot(v,u))/.034;float bl=(1.-smoothstep(.93,1.,length(w)))*smoothstep(.86,.95,length(w-vec2(-.42,.2)))*step(0.,dot(v,b));c+=(vec3(1.,.95,.85)*bl*1.5+vec3(.5,.5,.7)*exp(-dot(w,w)*.13)*.14*step(0.,dot(v,b)))*min(1.,bintang*1.6);gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` });
@@ -366,7 +368,7 @@ petua() { if (Simpan.baca('caraJl', false)) return; Simpan.tulis('caraJl', true)
   suasana(dt, t) {
     this.uL.t.value = t; this.lg.position.copy(this.C.position); this.isi.position.copy(this.C.position); this.isi.position.y += 1.5; this.isi.target.position.copy(this.camL); const p = this.mula ? this.sinema ? this.camL : this.pos : V3(this.orbit.x, 0, this.orbit.z), a = this.uL.sur.value, g = 60 / 1024, luas = this.mula ? 30 : 62; if (this._luas !== luas) { this._luas = luas; Object.assign(this.sur.shadow.camera, { left: -luas, right: luas, top: luas, bottom: -luas, far: 190 }); this.sur.shadow.camera.updateProjectionMatrix(); } const x = Math.round(p.x / g) * g, z = Math.round(p.z / g) * g; this.sur.target.position.set(x, 0, z); this.sur.position.set(x + a.x * 80, a.y * 80, z + a.z * 80);
     const dl = S().licin(this.zD + 1, this.zD - 5, this.C.position.z) * (abs(this.C.position.x) < DW / 2 && this.C.position.y < DH ? 1 : 0); this._dl = dl; this.S.environmentIntensity = this.m.amb * lerp(1, .62, dl); this.hemi.intensity = lerp(this.m.amb * .75, .95, dl); this.M.lampu.emissiveIntensity = lerp(this.m.lampu, 4, dl);
-    if (this._n % 12 === 0) { const s = this.lampuT.map(v => [v, v.distanceToSquared(this.pos)]).sort((a, b) => a[1] - b[1]); this.L.forEach((l, i) => l.position.copy(s[i][0])); } const kl = lerp(this.m.lampu * 5, 70, dl), G = this.kad?.guru?.R.position; /* lampu yang terlalu dekat dilembutkan semasa berbual supaya wajah tidak pudar */ this.L.forEach((l, i) => { const h = G && !dl ? min(1, l.position.distanceToSquared(G) / 60) : 1; l.userData.r = lerp(l.userData.r ?? 1, h, .08); l.intensity = kl * l.userData.r * (.95 + sin(t * 9 + i * 4) * .05); });
+    if (this._n % 12 === 0) { const s = this.lampuT.map(v => [v, v.distanceToSquared(this.pos)]).sort((a, b) => a[1] - b[1]); this.L.forEach((l, i) => l.position.copy(s[i][0])); } const kl = lerp(this.m.lampu * 5, 70, dl), G = this.st?.reduce((a, q) => { const d = q.guru.R.position.distanceToSquared(this.pos); return d < a[1] ? [q.guru.R.position, d] : a; }, [null, 40])[0]; /* lampu yang terlalu dekat dilembutkan berhampiran guru supaya wajah tidak pudar */ this.L.forEach((l, i) => { const h = G && !dl ? min(1, l.position.distanceToSquared(G) / 60) : 1; l.userData.r = lerp(l.userData.r ?? 1, h, .08); l.intensity = kl * l.userData.r * (.95 + sin(t * 9 + i * 4) * .05); });
     for (const m of this.kepul) if (m.u < 1) { m.u += dt * 1.7; m.visible = m.u < 1; m.position.y += dt * .55; m.scale.setScalar(m.s * (.6 + m.u * 1.8)); m.material.opacity = .3 * (1 - m.u); }
     Penunjuk.langkah(t); Sinar.langkah(this, t); this.debu.position.set(this.pos.x + sin(t * .1) * 2, sin(t * .3) * .3, this.pos.z + (t * .35 % 6)); this.debu.visible = this.mula;
     this.burung.forEach((m, i) => { const q = t * .11 + i * .13, R = 46 + i * 3.5, P = m.geometry.attributes.position, f = sin(t * 9 + m.f * 4) * .35; P.setY(1, f); P.setY(5, f); P.needsUpdate = true; m.position.set(cos(q) * R, 25 + sin(t * .4 + i) * 2, this.orbit.z * .7 + sin(q) * R); m.rotation.y = -q; m.scale.setScalar(1.3); });

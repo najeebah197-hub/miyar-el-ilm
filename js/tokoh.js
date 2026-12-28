@@ -50,13 +50,13 @@ window.Tokoh = {
     }
     if (nama === 'aristo') { prop = bina(M, a => { a.isi('kayu', new T.CylinderGeometry(.007, .007, .3, 10), 0, 0, 0, 0x7a4b34); a.isi('logam', new T.ConeGeometry(.0075, .04, 10), 0, .17, 0, 0xf0c468); }); prop.position.set(0, -.27, .05); prop.rotation.x = .9; }
     pegang.lb.add(prop); const lq = lurus && new T.Quaternion().setFromEuler(new T.Euler(...lurus)), Q = new T.Quaternion();
-    // Ekspresi: menerangkan ketika bercakap; selain itu tenang dan sesekali berfikir
-    const asal = A.gerak, S = { v: null }, gilir = A.gilir = ['yakin', 'fikir', 'yakin', 'ragu'], rata = (ek, t) => { const E = EK[ek], a2 = E.a2 || E.a, [b, p] = TG[nama][ek]; return [...E.a, ...a2, ...E.p, E.mt, ...E.t, ...b, ...p, ek === 'yakin' || ek === 'terang' ? 1 : 0]; };
+    // Ekspresi: menerangkan ketika bercakap; selain itu tersenyum dan sesekali berfikir
+    const asal = A.gerak, S = { v: null }, gilir = A.gilir = ['yakin', 'fikir', 'yakin', 'yakin'], rata = (ek, t) => { const E = EK[ek], a2 = E.a2 || E.a, [b, p] = TG[nama][ek]; return [...E.a, ...a2, ...E.p, E.mt, ...E.t, ...b, ...p, ek === 'yakin' || ek === 'terang' ? 1 : 0]; };
     A.gerak = (dt, laju, t) => {
       asal(dt, laju, t); const ek = A.ekspresi || (A.cakap ? 'terang' : gilir[floor((t + A.seed * 3) / 6) % gilir.length]), ke = rata(ek), k = S.v ? 1 - exp(-dt * 6) : 1; if (!S.v) S.v = [...ke]; else for (let i = 0; i < ke.length; i++) S.v[i] += (ke[i] - S.v[i]) * k; const v = S.v, q = t + A.seed;
       alis.forEach(({ g, s }, i) => { g.position.y = .255 + v[i * 2]; g.rotation.z = -s * v[i * 2 + 1]; });
       A.E.forEach((g, i) => { g.scale.y *= v[6]; for (const [q, x, y] of mata[i]) { q.position.x = x + v[4]; q.position.y = y + v[5]; } });
-      const m = EK[ek].m; if (!A.cakap) { ml.visible = m === 'buka'; ml.scale.set(1, .85, 1); } else ml.scale.x = .8; sy.visible = !ml.visible; const rt = m === 'rata', lk = m === 'lengkung'; sy.scale.set(rt ? .7 : .75, rt ? .12 : lk ? -.55 : .8, 1); sy.position.y = lk ? .083 : .086;
+      const m = EK[ek].m; if (!A.cakap) { ml.visible = m === 'buka'; ml.scale.set(1, .85, 1); } else ml.scale.x = .8; sy.visible = !ml.visible; const rt = m === 'rata', lk = m === 'lengkung'; sy.scale.set(rt ? .7 : .75, rt ? .5 : lk ? -.55 : .8, 1); sy.position.y = lk ? .083 : .086;
       kp.rotation.x += v[7]; kp.rotation.y = v[8] + sin(q * .5) * .06; kp.rotation.z = v[9] + sin(q * .7) * .02;
       const ay = A.cakap ? sin(q * 2.6) * .1 : sin(q * 1.4) * .025; bebas.g.rotation.set(v[10] + ay, 0, bebas.s * v[11]); bebas.lb.rotation.x = v[12] + ay; pegang.g.rotation.set(v[13], 0, pegang.s * v[14]); pegang.lb.rotation.x = v[15] + ay * .2;
       if (lq) prop.quaternion.copy(Q.copy(pegang.g.quaternion).multiply(pegang.lb.quaternion).invert()).multiply(lq);

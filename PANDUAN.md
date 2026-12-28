@@ -231,7 +231,8 @@ Jawapan yang sudah dihantar pada versi lama dikira dalam kemajuan.
 
 ## Bahasa, mod dan fon
 
-- **Mod** Siang, Senja dan Malam ada di bahagian atas setiap halaman.
+- **Mod Auto** (ikon jam) mengikut waktu tempatan pada peranti pelajar, iaitu waktu negara atau zon masa yang ditetapkan pada telefon atau komputer mereka: Siang 7:30 pagi hingga 6:30 petang, Senja 6:30 hingga 7:45 malam (juga fajar, 6:30 hingga 7:30 pagi), dan Malam selepas itu. Suasana bertukar sendiri walaupun ketika sedang bermain. Titik kecil menandakan waktu semasa.
+- Pelajar masih boleh menekan Siang, Senja atau Malam. Pilihan itu kekal sehingga tab ditutup, kemudian kembali kepada Auto.
 - **Tetapan**: bahasa (Melayu, Inggeris, Arab), lima fon Arab, tiga fon Rumi, saiz tulisan dan bunyi. Pilihan disimpan pada peranti pelajar masing-masing.
 - Topik yang anda tambah sendiri kekal dalam bahasa yang anda taip. Bilik guru kekal dalam bahasa Melayu.
 

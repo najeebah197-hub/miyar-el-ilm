@@ -432,6 +432,8 @@ Menyambung kemajuan anda ~ Restoring your progress ~ جارٍ استعادة ت�
 Kemajuan tidak dapat disambung ~ Progress could not be restored ~ تعذّرت استعادة التقدّم
 Kualiti gambar 3D ~ 3D picture quality ~ جودة الصورة ثلاثية الأبعاد
 Automatik ~ Automatic ~ تلقائي
+Auto ~ Auto ~ تلقائي
+Ikut waktu tempat anda ~ Follow your local time ~ حسب توقيت مكانك
 HD, paling tajam ~ HD, sharpest ~ عالية الدقة
 Laju, untuk peranti lama ~ Fast, for older devices ~ سريعة للأجهزة القديمة
 Pautan ini tidak sah. ~ This link is not valid. ~ هذا الرابط غير صالح.
