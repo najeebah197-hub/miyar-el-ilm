@@ -27,7 +27,7 @@ const App = {
     r.forEach(x => s.push({ aras: x.aras, jenis: 'game', label: x.label, d: x }));
     (t.soalan || []).forEach(x => s.push({ aras: +x.aras || 2, jenis: 'soalan', label: x.soalan, d: Soalan.lengkap(x, t.soalan, 'skema') }));
     (t.nilai || []).forEach(x => s.push({ aras: 5, jenis: 'nilai', label: x.dakwaan, d: Soalan.lengkap(x, t.nilai, 'huraian') }));
-    const set = (t.bina || []).filter(x => Soalan.kotak(x.isi).some(y => y.jwb.length)); if (set.length) s.push({ aras: 6, jenis: 'cipta', label: t.cipta?.arahan || 'Bina contoh anda sendiri.', d: { arahan: t.cipta?.arahan || 'Bina contoh anda sendiri.', set } });
+    const set = (t.bina || []).filter(x => Soalan.kotak(x.isi).some(y => y.jwb.length)); if (set.length) s.push({ aras: 6, jenis: 'cipta', label: t.cipta?.arahan || 'Bina contoh anda sendiri.', d: { arahan: t.cipta?.arahan || 'Bina contoh anda sendiri.', set, sejak: t.cipta?.sejak } });
     s.sort((a, b) => a.aras - b.aras); // stabil
     s.forEach(x => { x.t = t; x.kunci = `${t.id}|${x.aras}|${x.label}`; });
     return s;
@@ -139,7 +139,7 @@ const App = {
   },
   ingat(k, d, c) {
     const ayat = L(d.ayat), jwb = [...ayat.matchAll(/\[([^\]]+)\]/g)].map(m => m[1].trim()), isi = jwb.map(() => null), kata = U.kocok(U.unik([...jwb, ...U.senarai(d.umpan)])); let kini = 0;
-    k.innerHTML = `<h2>${L('Lengkapkan ayat ini')}</h2><p>${L('Seret istilah ke tempat kosong, atau pilih tempat kosong kemudian istilahnya.')}</p><p class="kosong-ayat" id="ay"></p><div class="pilihan" id="kt">${kata.map(x => butang(x, U.t(x))).join('')}</div><button type="button" class="utama" id="semak">${L('Semak')}</button>`;
+    k.innerHTML = `<h2>${L('Lengkapkan ayat ini')}</h2><p>${L('Seret istilah ke tempat kosong, atau pilih tempat kosong kemudian istilahnya.')}</p><p class="kosong-ayat" id="ay"${U.arah(ayat)}></p>${d.maksud && BAHASA.kini !== 'ar' ? `<p class="maksud">${U.t(L(d.maksud))}</p>` : ''}<div class="pilihan" id="kt">${kata.map(x => butang(x, U.t(x))).join('')}</div><button type="button" class="utama" id="semak">${L('Semak')}</button>`;
     const lukis = () => { let n = 0; U.$('#ay', k).innerHTML = ayat.split(/(\[[^\]]+\])/).map(s => { if (!/^\[.+\]$/.test(s)) return U.t(s); const j = n++; return `<button type="button" class="lompang" data-i="${j}" aria-pressed="${j === kini}">${isi[j] ? U.t(isi[j]) : '&nbsp;'}</button>`; }).join(''); }; lukis();
     U.$('#ay', k).onclick = e => { const b = e.target.closest('[data-i]'); if (b) { kini = +b.dataset.i; lukis(); } };
     U.$('#kt', k).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const lama = isi.indexOf(b.dataset.v); if (lama > -1 && jwb.filter(x => x === b.dataset.v).length < 2) isi[lama] = null; isi[kini] = b.dataset.v; const n = isi.indexOf(null); if (n > -1) kini = n; lukis(); };

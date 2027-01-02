@@ -207,6 +207,13 @@ Untuk menulis soalan sendiri: **Bilik guru > Topik > Sunting**. Pilih jenisnya d
 
 `skema-jawapan-guru.pdf` ialah skema untuk guru. Jangan masukkan ke dalam repository. Contoh jawapan juga berada dalam fail `topik.js`, jadi pelajar yang mahir boleh membacanya di GitHub. Jangan gunakan soalan ini sebagai peperiksaan bermarkah.
 
+## Soalan dan jawapan ikut nota
+
+- Setiap jawapan betul ialah teks Arab daripada nota, dengan maksud ringkas di bawahnya. Contoh tambahan di luar nota hanya digunakan untuk latihan.
+- Buku pop-up mempunyai tiga langkah bagi setiap halaman: **Soalan**, **Nota** (tarik pita ke kanan), dan **Uji**.
+- Dalam jadual **Buku pop-up**, lajur **Teks asal nota pada pita** ialah ayat Arab yang keluar apabila pita ditarik. Lajur **Uji** ditulis sebagai `contoh = jawapan / umpan`, misalnya `كتاب المنطق = مركب / مفرد`. Kedua-duanya boleh dikosongkan.
+- Dalam jadual **Aras Ingat**, lajur **Maksud ayat** memaparkan maksud di bawah ayat Arab.
+
 ## Ulang kaji di rumah
 
 - Halaman **Ulang kaji** mempunyai kad bagi setiap tajuk. Kad yang diingat muncul semula selepas 1, 3, 7, 14 dan 30 hari.

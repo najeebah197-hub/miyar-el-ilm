@@ -3,6 +3,10 @@ const U = {
   esc: s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
   // Escape, kemudian balut rentetan Arab supaya arah dan fonnya betul
   t: s => U.esc(s).replace(/[\u0600-\u06FF][\u0600-\u06FF\s،؟…]*[\u0600-\u06FF؟]|[\u0600-\u06FF]/g, m => `<bdi lang="ar" dir="rtl" class="ar">${m}</bdi>`),
+  // Ayat yang hanya berbahasa Arab mesti disusun dari kanan
+  arah: s => /[A-Za-z]/.test(s) ? '' : ' dir="rtl" lang="ar"',
+  // "العربية — maksud": teks asal nota di atas, maksudnya di bawah
+  dwi: s => { const m = /^([^A-Za-z]*[\u0600-\u06FF][^A-Za-z]*) — (.+)$/.exec(s); return m ? `<span class="dwi"><bdi lang="ar" dir="rtl" class="ar">${U.esc(m[1])}</bdi><small>${U.t(m[2])}</small></span>` : U.t(s); },
   senarai: s => String(s || '').split(/[,،]/).map(x => x.trim()).filter(Boolean),
   $: (s, r = document) => r.querySelector(s),
   $$: (s, r = document) => [...r.querySelectorAll(s)],

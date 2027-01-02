@@ -24,7 +24,11 @@ Simpan gambar ~ Save image ~ حفظ الصورة
 Cetak atau simpan PDF ~ Print or save as PDF ~ طباعة أو حفظ PDF
 Sijil disimpan. ~ Certificate saved. ~ حُفظت الشهادة.
 Sijil tidak dapat dilukis. Cuba muat semula halaman. ~ The certificate could not be drawn. Try reloading the page. ~ تعذّر رسم الشهادة. أعد تحميل الصفحة.
-Tarik ke bawah ~ Pull down ~ اسحب إلى الأسفل
+Tarik ke kanan ~ Pull to the right ~ اسحب إلى اليمين
+Soalan ~ Question ~ السؤال
+Nota ~ Notes ~ الدرس
+Uji ~ Test ~ اختبر
+Cuba baca semula nota di atas. ~ Read the notes above again. ~ اقرأ النص أعلاه مرة أخرى.
 Keluar dan berjalan ke tajuk seterusnya ~ Go outside and walk to the next topic ~ اخرج وامشِ إلى الموضوع التالي
 Keluar ke jalan kota ~ Go outside ~ اخرج إلى الشارع
 Keluar ~ Leave ~ خروج
@@ -411,7 +415,6 @@ Pilihan: {0} ~ Choices: {0} ~ الاختيارات: {0}
 Nama ~ Name ~ الاسم
 Kelas ~ Class ~ الصف
 Tarik ~ Pull ~ اسحب
-Tarik tab ~ Pull the tab ~ اسحب اللسان
 Selak halaman ~ Turn the page ~ اقلب الصفحة
 Tutup ~ Close ~ إغلاق
 Mula bermain ~ Start playing ~ ابدأ اللعب

@@ -24,7 +24,7 @@ const Soalan = {
   // Senarai pilihan. Selepas dua kesilapan, penerangan dibuka supaya pelajar tidak menghabiskan pilihan dengan meneka.
   pilih(k, isi, c, awalan = '') {
     const p = U.kocok(this.pilihan(isi)); let n = 0;
-    k.innerHTML = `<div class="pil-b">${p.map((x, i) => `<button type="button" data-n="${i}"><i>${BAHASA.kini === 'ar' ? 'أبجد'[i] || i + 1 : 'ABCD'[i] || i + 1}</i><span>${U.t(L(x.teks))}</span></button>`).join('')}</div>`;
+    k.innerHTML = `<div class="pil-b">${p.map((x, i) => `<button type="button" data-n="${i}"><i>${BAHASA.kini === 'ar' ? 'أبجد'[i] || i + 1 : 'ABCD'[i] || i + 1}</i><span>${U.dwi(L(x.teks))}</span></button>`).join('')}</div>`;
     k.firstElementChild.onclick = e => {
       const b = e.target.closest('[data-n]'); if (!b || b.disabled) return; const x = p[+b.dataset.n]; b.disabled = true;
       if (x.betul) { b.classList.add('ya'); U.$$('button', k).forEach(z => z.disabled = true); return c.cuba(true, awalan + x.teks); }
@@ -36,8 +36,8 @@ const Soalan = {
   // Papan seret: benda ke dalam kotak. satu = setiap kotak memuatkan satu benda sahaja.
   papan(k, kotak, umpan, c, { satu, nombor } = {}) {
     const benda = U.kocok(U.unik([...kotak.flatMap(x => x.jwb), ...umpan])), di = new Map(); // indeks benda → indeks kotak
-    k.innerHTML = `<div class="dulang-s" id="dl-s"></div><div class="papan-s ${satu ? 'satu' : ''} ${nombor ? 'nombor' : ''}">${kotak.map((x, i) => `<div class="kotak-s" data-k="${i}" tabindex="0" role="button" aria-label="${U.esc(L(x.nama))}"><b>${nombor ? i + 1 : U.t(L(x.nama))}</b><div></div></div>`).join('')}</div><button type="button" class="utama" id="semak-s" disabled>${L('Semak')}</button>`;
-    const perlu = kotak.reduce((n, x) => n + x.jwb.length, 0), kad = i => `<button type="button" class="kad-s" data-b="${i}">${U.t(L(benda[i]))}</button>`;
+    k.innerHTML = `<div class="dulang-s" id="dl-s"></div><div class="papan-s ${satu ? 'satu' : ''} ${nombor ? 'nombor' : ''}">${kotak.map((x, i) => `<div class="kotak-s" data-k="${i}" tabindex="0" role="button" aria-label="${U.esc(L(x.nama))}"><b>${nombor ? i + 1 : U.dwi(L(x.nama))}</b><div></div></div>`).join('')}</div><button type="button" class="utama" id="semak-s" disabled>${L('Semak')}</button>`;
+    const perlu = kotak.reduce((n, x) => n + x.jwb.length, 0), kad = i => `<button type="button" class="kad-s" data-b="${i}">${U.dwi(L(benda[i]))}</button>`;
     const lukis = () => { U.$('#dl-s', k).innerHTML = benda.map((_, i) => di.has(i) ? '' : kad(i)).join('') || `<p class="kecil">${L('Semua kepingan sudah diletakkan. Tekan Semak.')}</p>`; U.$$('.kotak-s>div', k).forEach((e, j) => e.innerHTML = benda.map((_, i) => di.get(i) === j ? kad(i) : '').join('')); U.$('#semak-s', k).disabled = satu ? new Set(di.values()).size < kotak.length : di.size < perlu; };
     lukis();
     const letak = (i, j) => { if (j === null) di.delete(i); else { if (satu) for (const [a, b] of di) if (b === j) di.delete(a); di.set(i, j); } Suara.main('lekat'); lukis(); };
@@ -73,7 +73,7 @@ const Soalan = {
   },
   // Aras Cipta: pilih tema sendiri, kemudian bina daripada kepingan
   cipta(k, d, c) {
-    const tema = () => { k.innerHTML = `<h2>${U.t(L(d.arahan))}</h2><p class="cara">${L('Pilih satu tema. Pilihan ini terserah kepada anda.')}</p><div class="tema-s">${d.set.map((s, i) => `<button type="button" data-n="${i}">${U.t(L(s.nama))}</button>`).join('')}</div>`; U.$('.tema-s', k).onclick = e => { const b = e.target.closest('[data-n]'); if (b) bina(d.set[+b.dataset.n]); }; };
+    const tema = () => { k.innerHTML = `<h2>${U.t(L(d.arahan))}</h2><p class="cara">${L('Pilih satu tema. Pilihan ini terserah kepada anda.')}</p><div class="tema-s">${d.set.map((s, i) => `<button type="button" data-n="${i}">${U.dwi(L(s.nama))}</button>`).join('')}</div>`; U.$('.tema-s', k).onclick = e => { const b = e.target.closest('[data-n]'); if (b) bina(d.set[+b.dataset.n]); }; };
     const bina = s => {
       k.innerHTML = `<h2>${U.t(L(d.arahan))}</h2><div class="tema-p"><strong>${U.t(L(s.nama))}</strong>${d.set.length > 1 ? `<button type="button" class="pautan" id="tk-t">${L('Tukar tema')}</button>` : ''}</div><p class="cara">${L('Bina dengan menyeret kepingan ke tempatnya. Awas, ada kepingan yang tidak diperlukan.')}</p><div id="isi-s"></div>`;
       const t = U.$('#tk-t', k); if (t) t.onclick = () => { c.kosong(); tema(); }; const asal = c.cuba;

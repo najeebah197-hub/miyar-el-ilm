@@ -9,7 +9,7 @@ const Topik = d => {
   TOPIK_ASAL.push(jalan(d)); Topik.jalan = jalan;
 };
 // Buku pop-up (motion graphic) bagi satu topik
-const Gerak = (id, teks) => { TOPIK_ASAL.find(t => t.id === id).gerak = Topik.jalan(Topik.j('set pelakon aksi teks simpul', teks)); };
+const Gerak = (id, teks) => { TOPIK_ASAL.find(t => t.id === id).gerak = Topik.jalan(Topik.j('set pelakon aksi teks simpul nota uji', teks)); };
 const U_pecah = s => s.split(/[,،]/).map(x => x.trim()).filter(Boolean);
 // Jadual ringkas: satu baris satu rekod, lajur dipisahkan dengan |
 Topik.j = (kunci, teks) => teks.trim().split('\n').map(b => { const s = b.split('|').map(x => x.trim()); return Object.fromEntries(kunci.split(' ').map((k, i) => [k, s[i] || ''])); });
