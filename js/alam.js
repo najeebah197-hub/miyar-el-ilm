@@ -85,7 +85,7 @@ const alirBuih = 'outgoingLight=mix(outgoingLight,uBuih,buihA*.6);diffuseColor.a
 
 // ---- 5. Sistem zarah: ribuan kedudukan dikira dalam GPU; kotak zarah sentiasa mengelilingi pemain ----
 const ZARAH = {
-  kota: { pasir: 1 }, arab: { pasir: 1.2 }, mesir: { pasir: 1 },
+  kota: { pasir: 1 }, arab: { pasir: 1.2 }, mesir: { pasir: 1 }, timbuktu: { pasir: 1.3 }, samarqand: { daun: [0xffd9e4, 0xd9c05c] }, melaka: { daun: [0x8fc05a, 0xffe6b0] },
   yunan: { daun: [0xa8b56a, 0xc9b25c] }, barat: { daun: [0xd98a3c, 0x9fae52] }, andalus: { daun: [0xfff4ee, 0xffc9d6] }
 };
 const bahanZarah = (o, gerak, kunci) => { const m = new T.MeshStandardMaterial({ roughness: .9, side: T.DoubleSide, ...o }); m.customProgramCacheKey = () => 'zarah-' + kunci; m.onBeforeCompile = s => { s.uniforms.uT = A.uT; s.uniforms.uMata = A.uMata; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;uniform vec3 uMata;mat3 pusing(vec3 a,float q){float c=cos(q),s=sin(q),d=1.-c;return mat3(d*a.x*a.x+c,d*a.x*a.y+a.z*s,d*a.z*a.x-a.y*s,d*a.x*a.y-a.z*s,d*a.y*a.y+c,d*a.y*a.z+a.x*s,d*a.z*a.x+a.y*s,d*a.y*a.z-a.x*s,d*a.z*a.z+c);}').replace('#include <begin_vertex>', `vec3 ak=instanceMatrix[3].xyz,transformed=position;float rn=fract(ak.x*7.31+ak.z*3.77);${gerak}`).replace('#include <project_vertex>', 'vec4 mvPosition=viewMatrix*vec4(transformed,1.);gl_Position=projectionMatrix*mvPosition;').replace('#include <worldpos_vertex>', '#if defined(USE_ENVMAP)||defined(USE_SHADOWMAP)\nvec4 worldPosition=vec4(transformed,1.);\n#endif'); }; return m; };

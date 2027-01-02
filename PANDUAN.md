@@ -73,18 +73,22 @@ Soalan yang anda tambah pada Topik 1 muncul di مدرسة أرسطو. Selepas it
 
 | Tempat | Tajuk |
 |---|---|
-| مدينة العلم (kota ilmu) | مبادئ علم المنطق hingga المعرِّفات, dan semua topik yang anda tambah sendiri |
+| مدينة العلم (kota ilmu) | مبادئ علم المنطق, أنواع العلم الحادث, مباحث الألفاظ, dan semua topik yang anda tambah sendiri |
+| تمبكتو (Timbuktu, pinggir Sahara) | الكليات الخمس |
+| سمرقند (Samarkand, Jalan Sutera) | السؤال بما وبأيّ |
+| ملاقا (Melaka, Alam Melayu) | الكل والكلية والجزء والجزئية |
+| مدينة العلم (pulang semula) | المعرِّفات: الحدّ والرسم |
 | القاهرة (Kaherah, di tebing Nil) | القضايا وأحكامها, الحملية, الشرطية, التناقض, العكس المستوي |
 | قرطبة (Kordoba, Andalus) | القياس الاقتراني, القياس الاستثنائي |
 
 - Apabila satu tajuk kukuh, pelajar **keluar dari rumah itu dahulu**, kemudian berjalan atau menunggang ke rumah seterusnya.
-- Apabila semua tajuk di satu tempat selesai, pelajar pergi ke pelabuhan dan memilih **kapal layar, kuda atau unta**. Ke Eropah hanya kapal boleh digunakan.
+- Apabila semua tajuk di satu tempat selesai, pelajar pergi ke pelabuhan dan memilih **kapal layar, kuda atau unta**. Ke Eropah dan Melaka hanya kapal boleh digunakan; ke Timbuktu dan Samarkand, unta atau kuda.
+- Butang **Peta** membuka **peta dunia**. Ketik satu tempat untuk melihat levelnya, kemudian **Mengembara ke sini**. Di telefon, seret peta ke kiri atau kanan.
 - **Doa menaiki kenderaan** (az-Zukhruf 13-14) dipaparkan sebelum setiap perjalanan dan pada permulaan jelajah.
 
 | Tindakan | Komputer | Telefon |
 |---|---|---|
-| Bergerak | WASD atau anak panah | Bulatan di kiri bawah |
-| Berlari, atau kuda berlari laju | R atau butang **Lari** (Shift sambil ditahan juga boleh) | Butang **Lari** di kanan bawah |
+| Berlari (sentiasa; tiada butang berjalan) | WASD atau anak panah | Bulatan di kiri bawah |
 | Menoleh | Seret tetikus | Seret skrin |
 | Berbual dengan guru | E | Butang di kanan bawah |
 | Naik atau turun kuda atau unta | F | Butang di kanan bawah |
@@ -96,7 +100,7 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 - **Di mana soalannya?** Cari tanda **?** emas di atas kepala guru; bilangan soalan tertulis di bawahnya. Apabila pelajar sampai, butang **Jawab soalan** muncul. Tanda bertukar menjadi ✓ hijau apabila tempat itu selesai.
 - Butang **Bawa saya** membawa pelajar terus ke soalan seterusnya. Butang **Peta** menunjukkan semua tempat yang masih ada soalan.
 - Rumah yang masih berkunci tidak mempunyai tanda. Pintu rumah seterusnya terbuka apabila tajuk semasa kukuh.
-- Dekati الحمار di hadapan rumah الكليات الخمس untuk menguji sifatnya.
+- Dekati الحمار di Timbuktu untuk menguji sifatnya.
 - **Siang, Senja, Malam** menukar langit dan cahaya kota.
 - **Kualiti gambar** diatur dalam **Tetapan > Kualiti gambar 3D**: Automatik, HD, atau Laju. Mod Automatik mengurangkan kesan cahaya dahulu jika peranti perlahan, dan menaikkannya semula apabila peranti sudah lancar. Pelajar juga boleh memilih **Paparan ringkas (tanpa 3D)**, iaitu jalan kota yang sama dalam bentuk gambar.
 - Topik yang anda tambah di Bilik guru mendapat rumahnya sendiri secara automatik.
@@ -121,7 +125,9 @@ Arahan ini dipaparkan sendiri pada kali pertama pelajar bermula, mengikut perant
 
 - Sijil terbuka sendiri apabila pelajar **mengukuhkan semua level**. Butang **Lihat sijil saya** ada pada halaman akhir level terakhir, dalam dunia 3D dan dalam **Kemajuan**.
 - Pelajar memilih bahasa sijil (Melayu, Inggeris atau Arab), kemudian **Simpan gambar** atau **Cetak atau simpan PDF** (A4 melintang).
-- Sijil memaparkan nama, kelas, jumlah level, peratus kefahaman, bintang dan tarikh. Nama guru dicetak di bawah garisan **Guru Mantiq**; ruang di atas garisan dibiarkan kosong untuk tandatangan. Tukar nama itu pada `GURU` dalam `js/config.js`.
+- Sijil memaparkan nama, kelas, tarikh, **nama setiap level**, peratus kefahaman dan bintang, dalam bahasa Melayu, Inggeris atau Arab. Tarikh setiap level turut dicetak bagi level yang dikukuhkan mulai versi ini.
+- **Simpan gambar** menyimpan sijil (di telefon, helaian kongsi dibuka, jadi sijil juga boleh dihantar melalui WhatsApp). **Hantar kepada guru** menghantarnya ke **Bilik guru > Kemajuan > Sijil yang diterima**; di situ guru boleh melihat dan menyimpannya dalam tiga bahasa. Dalam Google Sheets ia direkod sebagai `_sijil`.
+- Nama guru dicetak di bawah garisan **Guru Mantiq**; ruang di atas garisan dibiarkan kosong untuk tandatangan. Tukar nama itu pada `GURU` dalam `js/config.js`.
 - Sijil yang sudah diperoleh kekal walaupun anda menambah tajuk kemudian. **Mula semula dari awal** akan memadamnya.
 - Nama level dalam bahasa Melayu dan Inggeris berada di bahagian atas `js/sijil.js`, satu baris setiap level.
 

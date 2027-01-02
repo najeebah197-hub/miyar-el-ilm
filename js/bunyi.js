@@ -27,7 +27,7 @@ const B = {
   pelik: (a, t) => { for (let i = 0; i < 9; i++) suara(a, t + i * .1, .06, { f: [1700 - i % 3 * 260, 1500], jenis: 'square', tapis: 1900, kuat: .1 }); suara(a, t + 1, .75, { f: [240, 680, 190, 520, 110], tapis: 800, q: 1, getar: 17, lebar: 60, serak: 9, dalam: .7, kuat: .6 }); }
 };
 // Kesan bagi setiap sifat: bunyi, gerak dan gelembung. Sifat lain menerima kesan lalai.
-const S = { 'ناهق': ['keldai', 'goncang', 'نهيق!'], 'صاهل': ['kuda', 'goncang', 'صهيل!'], 'مفترس': ['singa', 'goncang', 'زئير!'], 'ضاحك': ['ketawa', 'lompat', 'ههههه'], 'ناطق': ['fikir', 'lompat', 'أفكّر'], 'إنسان': ['fikir', 'lompat', 'أفكّر'], 'متنفس': ['nafas', 'nafas', 'شهيق، زفير'], 'ماشٍ': ['jalan', 'jalan', ''] };
+const S = { 'ناهق': ['keldai', 'goncang', 'ناهق!'], 'صاهل': ['kuda', 'goncang', 'صاهل!'], 'مفترس': ['singa', 'goncang', 'زئير!'], 'ضاحك': ['ketawa', 'lompat', 'ههههه'], 'ناطق': ['fikir', 'lompat', 'أفكّر'], 'إنسان': ['fikir', 'lompat', 'أفكّر'], 'متنفس': ['nafas', 'nafas', 'شهيق، زفير'], 'ماشٍ': ['jalan', 'jalan', ''] };
 window.Suara = {
   senarai: B, kesan: s => S[s] || ['lekat', 'lompat', ''],
   main(k) { if (Draf.main || Simpan.baca('senyap', false)) return; try { const a = App._a ||= new AudioContext(); a.resume(); B[k](a, a.currentTime + .03); } catch (e) { /* tiada audio */ } }

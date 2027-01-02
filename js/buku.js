@@ -51,18 +51,20 @@ const Buku = window.Buku = {
   urai: s => String(s || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 6).map(x => { const [g, ...n] = x.split('='); return n.length || nampak(g.trim()) ? { g: g.trim(), n: n.join('=').trim() } : { g: 'kad', n: x }; }),
   // Bina pentas ke dalam elemen e. Pulangkan kawalan { babak, tarik, tutup }
   pentas(e, tajuk, masa = 0) {
-    e.innerHTML = `<div class="panggung" data-masa="${masa}" dir="ltr"><div class="b-kam b-bawah"><div class="b-meja"></div><i class="b-pensel"></i><i class="b-batu"></i><div class="b-papan"></div><div class="b-muka ki"></div><div class="b-muka ka"></div></div>
-      <div class="b-kam b-atas"><div class="b-benda daun"></div><div class="b-benda cawan"></div><div class="b-buku"><div class="b-kulit"><div class="depan"><span class="ar" lang="ar">${U.esc(tajuk)}</span></div><div class="b-muka ki"></div></div><div class="b-lembar"><i></i><i class="blk"></i></div><div class="b-isi"></div></div>${hudhud}</div></div><button type="button" class="b-tarik" tabindex="-1" aria-hidden="true"><b><span></span><i></i></b></button>`; e.classList.add('b-bingkai');
+    e.innerHTML = `<div class="panggung" data-masa="${masa}" dir="ltr"><div class="b-kam b-bawah"><div class="b-meja"></div><i class="b-pensel"></i><i class="b-batu"></i><div class="b-papan"></div></div><button type="button" class="b-tarik" tabindex="-1" aria-hidden="true"><b><span></span><i></i></b></button><div class="b-kam b-bawah"><div class="b-muka ki"></div><div class="b-muka ka"></div></div>
+      <div class="b-kam b-atas"><div class="b-benda daun"></div><div class="b-benda cawan"></div><div class="b-buku"><div class="b-kulit"><div class="depan"><span class="ar" lang="ar">${U.esc(tajuk)}</span></div><div class="b-muka ki"></div></div><div class="b-lembar"><i></i><i class="blk"></i></div><div class="b-isi"></div></div>${hudhud}</div></div>`; e.classList.add('b-bingkai');
     const pg = U.$('.panggung', e), kam = U.$$('.b-kam', e), isi = U.$('.b-isi', e), tab = U.$('.b-tarik', e), diam = Bengkel.diam();
     U.$('.daun', e).innerHTML = `<svg viewBox="0 0 120 150"><path d="M34 100h52l-7 48H41z" fill="#8f78d8"/><path d="M64 100h22l-7 48H64z" fill="#735cc0"/><path d="M60 100V56m0 30L34 62m26 14 28-24" stroke="#418570" stroke-width="4" fill="none"/><circle cx="32" cy="52" r="20" fill="#6bbf9a"/><circle cx="62" cy="34" r="24" fill="#8fd9b6"/><circle cx="92" cy="48" r="19" fill="#58a88e"/></svg>`;
     U.$('.cawan', e).innerHTML = `<svg viewBox="0 0 120 110"><path class="uap" d="M46 34q-8-10 0-18t0-16m24 34q-8-10 0-18t0-16" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/><path d="M18 40h76v36a30 30 0 0 1-30 30H48a30 30 0 0 1-30-30z" fill="#74a3de"/><path d="M70 40h24v36a30 30 0 0 1-30 30h-6q14-26 12-66z" fill="#5b8bc9"/><path d="M94 50h10a12 12 0 0 1 0 26H94" stroke="#5b8bc9" stroke-width="8" fill="none"/></svg>`;
-    const D = { x: 0, y: 0, m: 0 }, K = { rx: 62, rz: -9, s: .74, x: 0, y: 0 }, T = { ...K, x: 210 }; let hidup = true, raf, skala = 1; Object.assign(K, T);
+    const D = { x: 0, y: 0, m: 0 }, K = { rx: 62, rz: -9, s: .74, x: 0, y: 0 }, T = { ...K, x: 210 }; let hidup = true, raf, skala = 1, terbuka = false; Object.assign(K, T);
     const ukur = () => { const w = pg.clientWidth; skala = Math.max(.5, Math.min(1.24, w / (w < 640 ? 700 : 900))); }; ukur(); const ro = new ResizeObserver(ukur); ro.observe(pg);
     const bingkai = t => { if (!hidup || !pg.isConnected) return tutup(); const a = diam ? 1 : .075; for (const k in K) K[k] += (T[k] - K[k]) * a; D.x += ((D.tx || 0) - D.x) * .14; D.y += ((D.ty || 0) - D.y) * .14;
-      const ayun = diam ? 0 : Math.sin(t / 2600) * 1.6; const tf = `scale(${(K.s * skala).toFixed(4)}) rotateX(${(K.rx + D.y).toFixed(2)}deg) rotateZ(${(K.rz + ayun + D.x).toFixed(2)}deg) translate(${(-K.x).toFixed(1)}px,${(-K.y).toFixed(1)}px)`; kam.forEach(x => x.style.transform = tf); if (pita && pg.classList.contains('sedia')) letakPita(ayun); raf = requestAnimationFrame(bingkai); };
-    // Pita terselit pada tepi kanan muka surat: kira kedudukan titik (420, 176) selepas kamera dan perspektif
-    const pita = !!U.$('.b-tarik', e), letakPita = ay => { const w = pg.clientWidth, h = pg.clientHeight, a = (K.rz + ay + D.x) * Math.PI / 180, b = (K.rx + D.y) * Math.PI / 180, s = K.s * skala, x = 420 - K.x, y = 176 - K.y, x1 = x * Math.cos(a) - y * Math.sin(a), y1 = x * Math.sin(a) + y * Math.cos(a), f = 1500 / (1500 - y1 * Math.sin(b)), oy = .22 * h, ky = (innerWidth <= 760 ? .62 : .57) * h;
-      const l = Math.min(w / 2 + x1 * s * f - 10, w - tab.offsetWidth - 16), t = Math.min(oy + (ky + y1 * Math.cos(b) * s - oy) * f, h - 40); tab.style.transform = `translate(${l.toFixed(1)}px,${(t - tab.offsetHeight / 2).toFixed(1)}px)`; };
+      const ayun = diam ? 0 : Math.sin(t / 2600) * 1.6; const tf = `scale(${(K.s * skala).toFixed(4)}) rotateX(${(K.rx + D.y).toFixed(2)}deg) rotateZ(${(K.rz + ayun + D.x).toFixed(2)}deg) translate(${(-K.x).toFixed(1)}px,${(-K.y).toFixed(1)}px)`; kam.forEach(x => x.style.transform = tf); if (terbuka) letakPita(ayun); raf = requestAnimationFrame(bingkai); };
+    // Tab berada di bawah muka surat: tepi kanan muka surat (420, 120) dikira selepas kamera dan perspektif, 240px pangkalnya tersorok
+    const letakPita = ay => { const w = pg.clientWidth, h = pg.clientHeight, a = (K.rz + ay + D.x) * Math.PI / 180, b = (K.rx + D.y) * Math.PI / 180, s = K.s * skala, x = 420 - K.x, y = 70 - K.y, x1 = x * Math.cos(a) - y * Math.sin(a), y1 = x * Math.sin(a) + y * Math.cos(a), f = 1500 / (1500 - y1 * Math.sin(b)), oy = .22 * h, ky = (innerWidth <= 760 ? .62 : .57) * h;
+      const l = w / 2 + x1 * s * f - 246, luar = Math.round(Math.min(w < 640 ? 66 : 140, w - l - 252)), t = Math.min(oy + (ky + y1 * Math.cos(b) * s - oy) * f, h - 40); if (luar !== tab._l) tab.style.setProperty('--luar', (tab._l = luar) + 'px'); tab.style.transform = `translate(${l.toFixed(1)}px,${(t - tab.offsetHeight / 2).toFixed(1)}px)`; };
+    // Pada skrin sempit buku beralih sedikit ke kiri supaya ada ruang untuk tab
+    const rehat = () => tab.classList.contains('ada') && pg.clientWidth < 640 ? { rx: 62, rz: -4, x: 92, s: .64 } : { rx: 62, rz: -4, x: tab.classList.contains('ada') ? 60 : 0, s: .75 };
     raf = requestAnimationFrame(bingkai);
     // Seret latar untuk memusingkan kamera
     pg.onpointerdown = ev => { D.p = { x: ev.clientX, y: ev.clientY, tx: D.tx || 0, ty: D.ty || 0 }; pg.setPointerCapture(ev.pointerId); };
@@ -88,11 +90,11 @@ const Buku = window.Buku = {
     c.garis = (x1, y1, x2, y2, delay = 0) => c.lantai(`<path pathLength="1" class="b-garis" style="animation-delay:${delay}ms" d="M${x1} ${y1}Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 58} ${x2} ${y2}"/>`);
     c.bunyi = k => k === 'kertas' ? App.bunyi('kertas') : Suara.main(k);
     c.hudhud = () => { const h = U.$('.b-hud', e); if (!diam) h.animate({ transform: ['translate3d(-470px,120px,0) rotateZ(-60deg)', 'translate3d(-220px,-40px,190px) rotateZ(-30deg)', 'translate3d(120px,-60px,260px) rotateZ(10deg)', 'translate3d(420px,60px,170px) rotateZ(70deg)', 'translate3d(200px,330px,90px) rotateZ(190deg)', 'translate3d(-300px,300px,60px) rotateZ(260deg)', 'translate3d(-470px,120px,0) rotateZ(300deg)'] }, { duration: 4600, easing: 'ease-in-out' }); h.classList.add('terbang'); setTimeout(() => h.classList.remove('terbang'), 4600); };
-    let kini = null, terbuka = false, B = [];
+    let kini = null, B = [];
     // Buka babak: lipat yang lama, selak lembar, dirikan yang baharu
     c.babak = async (b, i = 0) => {
       const lama = B; pg.classList.remove('terang', 'ditarik'); c.siap = false;
-      if (!terbuka) { terbuka = true; await J(450); c.bunyi('kertas'); pg.classList.add('buka'); Object.assign(T, { x: 0, rz: -4, s: .75 }); await J(1080); pg.classList.add('rata'); }
+      if (!terbuka) { terbuka = true; await J(450); c.bunyi('kertas'); pg.classList.add('buka'); Object.assign(T, rehat()); await J(1080); pg.classList.add('rata'); }
       else { lama.forEach(o => c.rebah(o, 420)); U.$$('.b-lukis', isi).forEach(x => x.remove()); await J(380); c.bunyi('kertas'); const l = U.$('.b-lembar', e); l.style.visibility = 'visible'; const s = A(l, { transform: ['rotateY(0deg)', 'rotateY(-180deg)'] }, 950, { easing: 'cubic-bezier(.45,0,.3,1)' }); await J(480); isi.innerHTML = ''; await J(500); l.style.visibility = ''; s.cancel(); }
       isi.innerHTML = ''; B = []; pg.dataset.masa = (masa + i) % 4;
       const pn = (ki) => { const d = document.createElement('div'); d.className = 'b-panel ' + (ki ? 'ki' : 'ka'); d.innerHTML = panel(b.set, ki); isi.append(d); const z = ki ? -15 : 15, o = { t: d, r: 0, b: d }; o.t = d; A(d, { transform: [`rotateZ(${z}deg) rotateX(0deg)`, `rotateZ(${z}deg) rotateX(-90deg)`] }, 900, { delay: ki ? 0 : 90 }); o.panel = z; return o; };
@@ -106,9 +108,9 @@ const Buku = window.Buku = {
       if (a.sedia) await a.sedia(c, kini.P); await J(700); c.siap = true; pg.classList.add('sedia');
     };
     c.B = () => B; c.simpan = o => { B.push(o); return o; };
-    c.tarik = async () => { if (!kini || !c.siap) return false; c.siap = false; pg.classList.remove('sedia'); pg.classList.add('ditarik', 'terang'); c.bunyi('kertas'); await J(500); const v = kini.a.kamera || {}; Object.assign(T, { rx: 62, rz: 5, s: .86, y: 14, ...v }); D.tx = D.ty = 0; await kini.a.main(c, kini.P); await J(500); Object.assign(T, { rx: 62, rz: -3, s: .77, y: 0 }); return true; };
+    c.tarik = async () => { if (!kini || !c.siap) return false; c.siap = false; pg.classList.remove('sedia'); pg.classList.add('ditarik', 'terang'); c.bunyi('kertas'); await J(500); const v = kini.a.kamera || {}; Object.assign(T, { rx: 62, rz: 5, s: .86, x: 0, y: 14, ...v }); D.tx = D.ty = 0; await kini.a.main(c, kini.P); await J(500); Object.assign(T, { ...rehat(), y: 0 }); return true; };
     // Pita ditarik ke kanan dengan jari atau tetikus; ketik juga memadai
-    let tr = null; tab.onpointerdown = ev => { if (c.siap) { tr = { x: ev.clientX }; tab.setPointerCapture(ev.pointerId); tab.classList.add('dipegang'); } };
+    let tr = null; tab.onpointerdown = ev => { ev.stopPropagation(); if (c.siap) { tr = { x: ev.clientX }; tab.setPointerCapture(ev.pointerId); tab.classList.add('dipegang'); } };
     tab.onpointermove = ev => { if (tr) { tr.g = Math.abs(ev.clientX - tr.x) > 5 || tr.g; tr.d = Math.max(0, Math.min(110, ev.clientX - tr.x)); tab.style.setProperty('--tarik', tr.d + 'px'); } };
     tab.onpointerup = tab.onpointercancel = () => { if (!tr) return; const d = tr.d || 0, g = tr.g; tr = null; tab.classList.remove('dipegang'); tab.style.removeProperty('--tarik'); if (d > 26 || !g) c.tertarik?.(); };
     return c;

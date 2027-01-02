@@ -17,8 +17,8 @@ const Guru = {
   async muat() {
     App.el().innerHTML = '<div class="kertas lebar"><div><h1>Bilik guru</h1><p>Memuatkan jawapan pelajar…</p></div></div>';
     try {
-      const [r, t] = await Promise.all([API.post('senaraiRekod').then(a => a.filter(x => x.topikId !== '_mula')), API.topik(), Maju.muat()]);
-      this.rekod = r.reverse(); Simpan.tulis('cacheTopik', t); App.gabung(t); this.papar();
+      const [s, t] = await Promise.all([API.post('senaraiRekod'), API.topik(), Maju.muat()]);
+      this.rekod = s.filter(x => !/^_(mula|sijil)$/.test(x.topikId)).reverse(); this.sijil = s.filter(x => x.topikId === '_sijil').reverse(); Simpan.tulis('cacheTopik', t); App.gabung(t); this.papar();
     } catch (e) {
       if (e.code === 'AUTH') { this.tetap(null); return this.masuk(e.message); }
       App.el().innerHTML = `<div class="kertas lebar"><div><h1>Bilik guru</h1><p class="amaran">Data tidak dapat dimuatkan: ${U.esc(e.message)}</p><button class="utama" id="lg">Cuba lagi</button></div></div>`; U.$('#lg').onclick = () => this.muat();
@@ -60,15 +60,25 @@ const Guru = {
     const ikatC = () => { const b = U.$('#cth'); if (b) b.onclick = () => { Demo.contoh(); this.lihat = null; this.muat(); }; };
     if (satu) return this.butir(satu);
     if (!P.length) { e.innerHTML = `<p class="kosong">Belum ada jawapan. Kongsi pautan permainan ini dengan pelajar; kemajuan mereka akan muncul di sini.</p>${contoh}`; return ikatC(); }
-    const di = u.map(t => P.filter(x => x.kini?.t.id === t.id).length), tamat = P.filter(x => !x.kini).length, maks = Math.max(1, ...di, tamat), bantu = P.map(x => ({ x, s: this.bantu(x) })).filter(y => y.s.length);
+    const SJ = (this.sijil || []).filter(x => !f.kelas || x.kelas === f.kelas), di = u.map(t => P.filter(x => x.kini?.t.id === t.id).length), tamat = P.filter(x => !x.kini).length, maks = Math.max(1, ...di, tamat), bantu = P.map(x => ({ x, s: this.bantu(x) })).filter(y => y.s.length);
     e.innerHTML = `<div class="penapis"><select id="m-kelas" aria-label="Semua kelas"><option value="">Semua kelas</option>${kls.map(x => `<option ${x === f.kelas ? 'selected' : ''}>${U.esc(x)}</option>`).join('')}</select><button type="button" class="sepi gelap" id="segar">Muat semula</button><button type="button" class="sepi gelap" id="csv-m">Muat turun CSV</button>${contoh}</div>
       <h2>Di manakah kelas sekarang?</h2><ol class="lajur">${di.map((n, i) => `<li><b>${n || ''}</b><i style="height:${n / maks * 110}px"></i><span>${i + 1}</span></li>`).join('')}<li class="tm"><b>${tamat || ''}</b><i style="height:${tamat / maks * 110}px"></i><span>Tamat</span></li></ol>
       ${bantu.length ? `<h2>Pelajar yang mungkin memerlukan bantuan</h2><ul class="bantu">${bantu.map(y => `<li><button type="button" class="pautan" data-p="${P.indexOf(y.x)}">${U.esc(y.x.nama)}</button> <span>${U.t(y.s.join('. '))}.</span></li>`).join('')}</ul>` : ''}
+      ${SJ.length ? `<h2>Sijil yang diterima</h2><ul class="bantu">${SJ.map(x => `<li><b>${U.esc(x.nama)}</b> <span>${U.esc(x.kelas)}, ${new Date(Sijil.dariRekod(x).t).toLocaleDateString('ms-MY', { dateStyle: 'long' })}</span> <button type="button" class="pautan" data-sj="${U.esc(x.id)}">Lihat sijil</button></li>`).join('')}</ul>` : ''}
       <h2>Kefahaman setiap pelajar</h2><div class="gulung"><table class="matriks"><thead><tr><th>Pelajar</th><th>Kukuh</th>${u.map((t, i) => `<th><small>${i + 1}</small><span class="ar" lang="ar">${U.esc(t.tajuk)}</span></th>`).join('')}</tr></thead><tbody>${P.map((x, i) => `<tr><th><button type="button" class="pautan" data-p="${i}">${U.esc(x.nama)}</button><small>${U.esc(x.kelas)}</small></th><td><b>${x.kukuh}</b>/${u.length}</td>${x.a.map(y => y.v.siap || y.kukuh ? `<td class="m-${y.st}"><b>${y.v.pct === null ? '–' : y.v.pct + '%'}</b><small>${y.kukuh ? 'Kukuh' : `${y.v.siap}/${y.v.n}`}</small></td>` : `<td class="m-${y.st}">${y.kunci ? '<small>Berkunci</small>' : '<small>Belum mula</small>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <p class="kecil">Peratus ialah purata percubaan terkini bagi setiap soalan: tepat pada cubaan pertama 100%, selepas mencuba semula 50%, penerangan ditunjukkan 0%. Pecahan ialah bilangan soalan yang sudah dihantar. Sasaran kukuh sekarang ${Maju.tetap.had}%${Maju.tetap.kunci ? '' : ', dan kunci tajuk dimatikan'}.</p>`;
     U.$('#m-kelas').onchange = ev => { f.kelas = ev.target.value; this.maju(); }; U.$('#segar').onclick = () => this.muat(); ikatC();
+    U.$$('[data-sj]', e).forEach(b => b.onclick = () => this.lihatSijil(SJ.find(x => x.id === b.dataset.sj)));
     U.$$('[data-p]', e).forEach(b => b.onclick = () => { const x = P[+b.dataset.p]; this.lihat = [x.nama, x.kelas]; this.maju(); scrollTo(0, 0); });
     U.$('#csv-m').onclick = () => this.fail('kemajuan-mantiq.csv', [['Nama', 'Kelas', 'Tajuk kukuh', 'Tajuk semasa', 'Kali terakhir', ...u.map(t => t.tajuk)], ...P.map(x => [x.nama, x.kelas, x.kukuh, x.kini?.t.tajuk || 'Tamat', x.masa.toLocaleString('ms-MY'), ...x.a.map(y => y.v.siap ? `${y.v.pct ?? ''}% (${y.kukuh ? 'kukuh' : `${y.v.siap}/${y.v.n}`})` : '')])]);
+  },
+  // Sijil dilukis semula daripada rekod yang dihantar pelajar
+  async lihatSijil(r) {
+    const d = U.$('#dlg'), P = { nama: r.nama, kelas: String(r.kelas) }, s = Sijil.dariRekod(r); let b = 'ms', url, no = 0; d.onclick = d.onclose = null;
+    d.innerHTML = `<form method="dialog" class="sj-guru"><h2>Sijil ${U.esc(r.nama)}</h2><div class="pilihan sj-b" role="group" aria-label="Bahasa sijil">${[['ms', 'Bahasa Melayu'], ['en', 'English'], ['ar', '<span lang="ar">العربية</span>']].map(([k, n]) => `<button type="button" data-b="${k}" aria-pressed="${k === b}">${n}</button>`).join('')}</div><div class="sj-g"><img width="2400" height="1697" alt="Sijil ${U.esc(r.nama)}"></div><div class="aksi"><a class="utama" id="sj-m">Simpan gambar</a><button type="submit" class="sepi gelap">Tutup</button></div></form>`;
+    const lukis = async () => { const i = ++no, c = await Sijil.lukis(s, b, P), f = await new Promise(x => c.toBlob(x, 'image/png')); if (i !== no) return; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); U.$('.sj-g img', d).src = url; const m = U.$('#sj-m', d); m.href = url; m.download = Sijil.namaFail(r.nama, b); };
+    U.$('.sj-b', d).onclick = e => { const x = e.target.closest('[data-b]'); if (!x) return; b = x.dataset.b; U.$$('.sj-b button', d).forEach(y => y.setAttribute('aria-pressed', y === x)); lukis(); };
+    d.showModal(); d.onclose = () => { d.onclose = null; no++; if (url) URL.revokeObjectURL(url); }; lukis();
   },
   butir(p) {
     const e = U.$('#isi'), l = p.a.filter(x => x.v.siap), lemah = l.flatMap(x => x.v.lemah);

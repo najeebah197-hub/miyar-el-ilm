@@ -18,6 +18,7 @@ const Ikon = (() => {
     kuda: g('<path d="M7 21c0-4 1-6.5 3.5-8.5L7.5 14 5 12l3.5-6L13 3.5V6c4 1.5 6 6 6 15M10 8.5h.01"/>'),
     unta: g('<path d="M3 13c.5-3 2-4 4-4 .8-3.6 4.6-3.6 5.4 0 2 .4 3.1-.2 3.8-2.4l.8-2.6 3.4-.4 1 1.5-2.8 1L17.300 11c-.6 1.800-1.500 2.600-2.300 3v7M13.500 21v-5.500h-5V21M5.800 21v-7"/>'),
     sembang: g('<path d="M4 5.500h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-8.500L7 20.500V17H4a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1zM7.500 9.500h9M7.500 13h6"/>'),
+    hantar: g('<path d="M21 3 3 10.5l7 3.5 3.5 7zM10 14l4.500-4.500"/>'),
     kapal: g('<path d="M3 16h18l-2.5 4.5h-13zM11 3v10H5zM13.5 5.5V13h5z"/>'),
     bintang: `<svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6.5 13.4 14.7 2-10.7 10.3 2.6 14.6L24 36.3 10.9 43.3l2.6-14.6L2.8 18.4l14.7-2z" fill="#ffc94d" stroke="#b8660f" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 18l5-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg>`,
     api: `<svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M26 3c2 9 14 14 14 27 0 9-7 15-16 15S8 39 8 30c0-6 3-10 6-13 1 4 3 6 5 6 0-8 2-14 7-20z" fill="#ff8a3d" stroke="#a83f14" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 26c4 4 7 6 7 11 0 4-3 6-7 6s-7-2-7-6 4-6 7-11z" fill="#ffd96b"/></svg>`,

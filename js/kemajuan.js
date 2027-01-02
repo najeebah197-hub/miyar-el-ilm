@@ -24,7 +24,7 @@ const Maju = {
   },
   catat(x, r) {
     const s = this.skor(), k = Simpan.baca('kukuh_' + this.sid, {}); s[this.k(x)] = this.mata(r); Simpan.tulis('skor_' + this.sid, s);
-    if (!k[x.t.id] && this.nilai(x.t, s).kukuh) { k[x.t.id] = 1; Simpan.tulis('kukuh_' + this.sid, k); this.baru = x.t.id; }
+    if (!k[x.t.id] && this.nilai(x.t, s).kukuh) { k[x.t.id] = Date.now(); Simpan.tulis('kukuh_' + this.sid, k); this.baru = x.t.id; }
   },
   urut: () => App.topik.filter(t => t.aktif !== false && BAB[t.folder]),
   // Keadaan semua tajuk dalam laluan. Sekali kukuh, kekal kukuh.
@@ -38,7 +38,7 @@ const Maju = {
   // Main semula rekod mengikut masa: digunakan oleh bilik guru dan sambungan peranti
   ulang(rekod) {
     const s = {}, k = {}, cub = {}, T = new Map(App.topik.map(t => [t.id, t]));
-    rekod.forEach(r => { if (r.topikId === '_mula') { for (const o of [s, k, cub]) for (const x in o) delete o[x]; return; } const q = this.kunciRekod(r), t = T.get(r.topikId); s[q] = this.mata(r); cub[q] = (cub[q] || 0) + 1; if (t && !k[r.topikId] && this.nilai(t, s, r.masa || 1).kukuh) k[r.topikId] = 1; });
+    rekod.forEach(r => { if (r.topikId === '_mula') { for (const o of [s, k, cub]) for (const x in o) delete o[x]; return; } if (r.topikId === '_sijil') return; const q = this.kunciRekod(r), t = T.get(r.topikId); s[q] = this.mata(r); cub[q] = (cub[q] || 0) + 1; if (t && !k[r.topikId] && this.nilai(t, s, r.masa || 1).kukuh) k[r.topikId] = +new Date(r.masa) || 1; });
     return { s, k, cub };
   },
   async muat() { try { const b = await API.tetapan(), d = JSON.stringify(this.tetap); Simpan.tulis('kelasTetap', b || {}); return d !== JSON.stringify(this.tetap); } catch (e) { return false; } },

@@ -61,6 +61,9 @@ const LAMAN = {
   yunan: { rumput: [8500, 0xa9ab58, 0x6f8f4a], bunga: [420, 0xe0564a, 0xfff2dc], batu: [700, 0xe6dccb] },
   arab: { rumput: [1500, 0xbfa35c, 0x97934a], bunga: [60, 0xf3e3c6], batu: [1300, 0xc99f78] },
   barat: { rumput: [12500, 0x6fa04c, 0x3f7f4a], bunga: [700, 0xb79cff, 0xfff2dc], batu: [500, 0xa8a3ac] },
+  timbuktu: { rumput: [1300, 0xc9a860, 0x9c9550], bunga: [40, 0xf3e3c6], batu: [1200, 0xcf9c66] },
+  samarqand: { rumput: [7200, 0xa9a85a, 0x6f9a4c], bunga: [520, 0xe0506a, 0xfff2dc], batu: [700, 0xd8c6ac] },
+  melaka: { rumput: [11500, 0x7fb04c, 0x3f8f4a], bunga: [620, 0xff8a5c, 0xfff2dc], batu: [420, 0xc9bda8] },
   mesir: { rumput: [3200, 0xb8a656, 0x5f9450], bunga: [160, 0x9cc4f5], batu: [1200, 0xd6b487] },
   andalus: { rumput: [10500, 0x8fa84c, 0x5a8f4a], bunga: [800, 0xe0506a, 0xffc24a], batu: [600, 0xd8c6ac] }
 };

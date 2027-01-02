@@ -22,6 +22,11 @@ Tahniah! Sijil anda sudah sedia. ~ Congratulations! Your certificate is ready. ~
 Kukuhkan semua {0} level untuk menerima sijil. Kini {1} daripada {0}. ~ Master all {0} levels to earn your certificate. Now {1} of {0}. ~ أتقن المستويات كلها، وعددها {0}، لتحصل على الشهادة. أتقنت حتى الآن {1} من {0}.
 Simpan gambar ~ Save image ~ حفظ الصورة
 Cetak atau simpan PDF ~ Print or save as PDF ~ طباعة أو حفظ PDF
+Hantar kepada guru ~ Send to teacher ~ أرسل إلى المعلم
+Sudah dihantar kepada guru ~ Sent to your teacher ~ أُرسلت إلى المعلم
+Cuba hantar sekali lagi ~ Try sending again ~ حاول الإرسال مرة أخرى
+Guru boleh melihat sijil ini di Bilik guru. ~ Your teacher can see this certificate in the Teacher's room. ~ يمكن للمعلم أن يرى هذه الشهادة في غرفة المعلم.
+Sijil akan dihantar sebaik sahaja ada sambungan. ~ The certificate will be sent as soon as you are online. ~ ستُرسل الشهادة فور عودة الاتصال.
 Sijil disimpan. ~ Certificate saved. ~ حُفظت الشهادة.
 Sijil tidak dapat dilukis. Cuba muat semula halaman. ~ The certificate could not be drawn. Try reloading the page. ~ تعذّر رسم الشهادة. أعد تحميل الصفحة.
 Tarik ke kanan ~ Pull to the right ~ اسحب إلى اليمين
@@ -168,6 +173,10 @@ Naik kapal ~ Board the ship ~ اركب السفينة
 Naik kapal di pelabuhan ~ Board the ship at the harbour ~ اركب السفينة من الميناء
 Pelabuhan ~ Harbour ~ الميناء
 Perjalanan bermula di Yunani, singgah di negeri Arab, kemudian ke Eropah. ~ The journey starts in Greece, stops in the Arab lands, then goes on to Europe. ~ تبدأ الرحلة في اليونان، ثم بلاد العرب، ثم أوروبا.
+Peta dunia ~ World map ~ خريطة العالم
+Anda di sini ~ You are here ~ أنت هنا
+Mengembara ke sini ~ Travel here ~ سافر إلى هنا
+Tempat ini masih berkunci. ~ This place is still locked. ~ هذا المكان ما زال مقفلًا.
 Peta perjalanan ~ Journey map ~ خريطة الرحلة
 Pilih watak anda ~ Choose your character ~ اختر شخصيتك
 Semua soalan di tempat ini sudah dijawab. ~ Every question here has been answered. ~ أُجيب عن جميع أسئلة هذا المكان.
